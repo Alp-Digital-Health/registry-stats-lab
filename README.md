@@ -2,7 +2,7 @@
 
 An interactive, no-code teaching tool for introductory medical statistics, built around a simulated registry of 1,000 colorectal cancer patients.
 
-**Open the lab:** https://YOUR-USERNAME.github.io/registry-stats-lab/
+**Open the lab:** https://alp-digital-health.github.io/registry-stats-lab/
 
 ## Stations
 1. Meet the data: variable types
