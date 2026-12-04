@@ -95,7 +95,7 @@ table.data td.sel{background:rgba(128,128,128,.18)}
 .matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:14px;margin-top:6px}
 .matrix .h{font-weight:600;color:var(--muted);padding:4px 6px;align-self:center}
 .matrix .c{border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--muted)}
-.matrix .c.on{border-color:var(--amber);background:var(--amber-soft);color:var(--ink);font-weight:500}
+.matrix .c.on{border-color:var(--muted);background:rgba(128,128,128,.18);color:var(--ink);font-weight:500}
 .multi{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:620px){.multi{grid-template-columns:1fr}}
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
@@ -509,7 +509,7 @@ $('s-cens').onchange=e=>{SS.cens=e.target.checked;renderSurvival();};
 /* ---------- 6. confounding ---------- */
 const FS={step:1};
 function dag(step){
-  const W=300,H=200;const b=(x,y,w,txt,on)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" style="fill:${on?'var(--amber-soft)':'var(--paper)'};stroke:${on?'var(--amber)':'var(--line)'}"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600">${txt}</text>`;
+  const W=300,H=200;const b=(x,y,w,txt,on)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" style="fill:${on?'rgba(128,128,128,.18)':'var(--paper)'};stroke:${on?'var(--muted)':'var(--line)'}"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600">${txt}</text>`;
   let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker></defs>`;
   g+=b(6,10,120,'Rural area',true)+b(174,10,120,'Lower survival',true)+b(90,140,120,'Later stage',step>=2);
   g+=`<line x1="128" y1="30" x2="170" y2="30" marker-end="url(#ah)" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:${step===3?'4 4':'0'}"/><text x="149" y="64" text-anchor="middle" class="g-tick">${step===3?'small':'?'}</text>`;
