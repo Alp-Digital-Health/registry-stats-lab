@@ -39,6 +39,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header.top{max-width:1180px;margin:0 auto;padding:40px 24px 20px}
 header.top h1{font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 12px;letter-spacing:-0.01em}
 header.top p{margin:0;color:var(--muted);max-width:64ch}
+header.top p.lang{margin-top:14px}
+header.top p.lang a{color:var(--teal);font-weight:600}
 nav.stations{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 nav.stations ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1180px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav.stations ol::-webkit-scrollbar{display:none}
@@ -82,7 +84,7 @@ table.data{border-collapse:collapse;width:100%;font-size:14px;font-variant-numer
 table.data th,table.data td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 table.data th{font-weight:600;vertical-align:bottom}
 table.data th button{font:inherit;font-weight:600;background:none;border:0;color:var(--ink);cursor:pointer;padding:3px 6px;margin:-3px -6px;border-radius:5px;text-decoration:underline dotted;text-underline-offset:4px;white-space:nowrap}
-table.data th button[aria-pressed="true"]{background:var(128,128,128,.18);text-decoration:none}
+table.data th button[aria-pressed="true"]{background:rgba(128,128,128,.18);text-decoration:none}
 table.data td.sel{background:rgba(128,128,128,.18)}
 .miss{color:var(--amber);font-style:italic}
 .varcard dl{margin:0}
@@ -115,6 +117,7 @@ footer{max-width:1180px;margin:0 auto;padding:22px 24px 40px;color:var(--muted);
 <header class="top">
   <h1>Cancer Registry Statistics Lab</h1>
   <p>A simulated registry of 1,000 patients with colorectal cancer. Move the sliders, switch the groups and watch the statistics respond. No code, no formulas.</p>
+  <p class="lang"><a href="az.html" lang="az">Azərbaycan dilində</a></p>
 </header>
 <nav class="stations" aria-label="Stations">
   <ol>
