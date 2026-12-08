@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registr Metodları Laboratoriyası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E2EBF6;--surface:#FFFFFF;--ink:#081680;--muted:#4D6072;--line:#C6D4E6;
+  --teal:#2E6E7A;--on-teal:#FFFFFF;--amber:#B85A22;--hi:rgba(128,128,128,.18);
+  --s1:#8DBFB9;--s2:#2E6E7A;--s3:#D98A4E;--s4:#8E3A22;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#E2EBF6;--surface:#FFFFFF;--ink:#081680;color-scheme:light}}
+:root[data-theme="dark"]{--paper:#E2EBF6;--surface:#FFFFFF;--ink:#081680;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2{font-family:'Source Serif 4',Georgia,'Times New Roman',serif}
+header.top{max-width:1180px;margin:0 auto;padding:40px 24px 20px}
+header.top h1{font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 12px;letter-spacing:-0.01em}
+header.top p{margin:0;color:var(--muted);max-width:68ch}
+header.top p.lang{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap}
+header.top p.lang a{color:var(--teal);font-weight:600}
+nav.stations{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.stations ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1180px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.stations ol::-webkit-scrollbar{display:none}
+nav.stations a{display:flex;align-items:baseline;gap:7px;padding:14px 10px 11px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;font-weight:500;font-size:15px}
+nav.stations a .n{font-variant-numeric:tabular-nums;font-size:13px}
+nav.stations a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--amber)}
+nav.stations a:hover{color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:36px 24px 56px}
+.station h2{font-weight:600;font-size:clamp(26px,3.2vw,36px);line-height:1.14;margin:0 0 10px;max-width:32ch}
+.lede{color:var(--muted);max-width:70ch;margin:0 0 28px}
+.work{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:880px){.work{grid-template-columns:1fr}}
+.controls{display:flex;flex-direction:column;gap:22px}
+.field .lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;margin-bottom:8px}
+.val{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.seg.col{flex-direction:column;align-items:stretch}
+.seg.col button{border-radius:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.act{font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:var(--on-teal);cursor:pointer}
+button.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+label.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+label.check input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.figure svg{display:block;width:100%;height:auto}
+.figure h3{font-size:15px;font-weight:600;margin:0 0 10px}
+.figure + .figure{margin-top:16px}
+.stats{display:grid;grid-template-columns:1fr auto;gap:5px 16px;margin:0;font-size:14px}
+.stats dt{color:var(--muted)}
+.stats dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.notice{margin-top:26px;border-left:4px solid var(--amber);background:var(--surface);padding:18px 22px;border-radius:0 10px 10px 0;max-width:860px}
+.notice h3{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--amber)}
+.notice p{margin:0 0 10px;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.6}
+.notice p:last-child{margin:0}
+.next{display:inline-block;margin-top:28px;color:var(--teal);font-weight:600;text-decoration:none}
+.next:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.card p{margin:0;font-size:16px}
+.card.wide{grid-column:1/-1}
+.card.q p{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0 0 8px}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:4px}
+.sw.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)!important;height:3px}
+.sw.box{height:12px;width:12px;border-radius:3px;vertical-align:-1px}
+.tablewrap{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+table.data th,table.data td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.data th{font-weight:600}
+table.data tr.on td{background:var(--hi)}
+.desc{font-size:14px;color:var(--muted);margin:8px 0 0}
+svg text{font-family:'IBM Plex Sans',system-ui,sans-serif}
+.g-grid{stroke:var(--line);stroke-width:1}
+.g-axis{stroke:var(--muted);stroke-width:1}
+.g-tick{fill:var(--muted);font-size:12px}
+.g-lab{fill:var(--muted);font-size:13px}
+.g-ink{fill:var(--ink);font-size:13px;font-weight:600}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+footer{max-width:1180px;margin:0 auto;padding:22px 24px 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 data-t="title"></h1>
+  <p data-t="intro"></p>
+  <p class="lang"><a id="lk-other" href="#"></a><a id="lk-basic" href="#"></a></p>
+</header>
+<nav class="stations" aria-label="Stations"><ol id="nav"></ol></nav>
+<main>
+
+<section id="question" class="station" hidden>
+  <h2 data-t="s1h"></h2><p class="lede" data-t="s1l"></p>
+  <div class="work">
+    <div class="controls">
+      <div class="field"><div class="lab" data-t="qLab"></div><div class="seg col" id="q1"></div></div>
+      <div class="field"><div class="lab" data-t="oLab"></div><div class="seg col" id="o1"></div></div>
+    </div>
+    <div class="cards" id="m-cards"></div>
+  </div>
+  <div class="notice"><h3 data-t="notice"></h3><div data-t="s1n"></div></div>
+</section>
+
+<section id="missing" class="station" hidden>
+  <h2 data-t="s2h"></h2><p class="lede" data-t="s2l"></p>
+  <div class="work">
+    <div class="controls">
+      <div class="field"><div class="lab"><span data-t="missLab"></span><span class="val" id="mi-v"></span></div><input type="range" id="mi" min="5" max="50" step="5"></div>
+      <div class="field"><div class="lab" data-t="mechLab"></div><div class="seg col" id="mech"></div><p class="desc" id="mech-d"></p></div>
+      <div class="btns"><button class="act ghost" id="mi-re" type="button" data-t="redraw"></button></div>
+      <dl class="stats" id="mi-stats"></dl>
+    </div>
+    <div class="figure"><div id="mi-chart"></div></div>
+  </div>
+  <div class="notice"><h3 data-t="notice"></h3><div id="mi-n"></div></div>
+</section>
+
+<section id="confounding" class="station" hidden>
+  <h2 data-t="s3h"></h2><p class="lede" data-t="s3l"></p>
+  <div class="work">
+    <div class="controls">
+      <div class="field"><div class="seg col" id="cq"></div></div>
+      <div class="field"><div class="lab" data-t="adjLab"></div><div id="adj" style="display:flex;flex-direction:column;gap:10px"></div></div>
+      <div class="figure" style="padding:10px"><div id="dag"></div><p class="hint" id="dag-h"></p></div>
+    </div>
+    <div><div class="figure"><div id="cf-chart"></div></div></div>
+  </div>
+  <div class="notice"><h3 data-t="notice"></h3><div id="cf-n"></div></div>
+</section>
+
+<section id="immortal" class="station" hidden>
+  <h2 data-t="s4h"></h2><p class="lede" data-t="s4l"></p>
+  <div class="work">
+    <div class="controls">
+      <div class="field"><div class="lab" data-t="methLab"></div><div class="seg col" id="im-m"></div></div>
+      <div class="field" id="im-lf"><div class="lab"><span data-t="landLab"></span><span class="val" id="im-lv"></span></div><input type="range" id="im-l" min="3" max="24" step="3"></div>
+      <div class="figure" style="padding:10px"><div id="im-time"></div></div>
+    </div>
+    <div>
+      <div class="figure"><div class="legend" id="im-leg"></div><div id="im-chart"></div><p class="hint" id="im-h"></p></div>
+      <div class="figure"><div class="tablewrap"><table class="data" id="im-tbl"></table></div></div>
+    </div>
+  </div>
+  <div class="notice"><h3 data-t="notice"></h3><div id="im-n"></div></div>
+</section>
+
+<section id="competing" class="station" hidden>
+  <h2 data-t="s5h"></h2><p class="lede" data-t="s5l"></p>
+  <div class="work">
+    <div class="controls">
+      <div class="field"><div class="lab" data-t="ageLab"></div><div class="seg" id="cr-a"></div></div>
+      <div class="field"><div class="lab"><span data-t="yearLab"></span><span class="val" id="cr-yv"></span></div><input type="range" id="cr-y" min="1" max="10" step="1"></div>
+      <dl class="stats" id="cr-stats"></dl>
+    </div>
+    <div class="figure"><div class="legend" id="cr-leg"></div><div id="cr-chart"></div></div>
+  </div>
+  <div class="notice"><h3 data-t="notice"></h3><div id="cr-n"></div></div>
+</section>
+
+<section id="leadtime" class="station" hidden>
+  <h2 data-t="s6h"></h2><p class="lede" data-t="s6l"></p>
+  <div class="work">
+    <div class="controls">
+      <div class="field"><div class="lab"><span data-t="leadLab"></span><span class="val" id="lt-v"></span></div><input type="range" id="lt" min="0" max="4" step="0.5"></div>
+      <div class="figure" style="padding:10px"><div id="lt-time"></div></div>
+      <dl class="stats" id="lt-stats"></dl>
+    </div>
+    <div class="figure"><div class="legend" id="lt-leg"></div><div id="lt-chart"></div></div>
+  </div>
+  <div class="notice"><h3 data-t="notice"></h3><div id="lt-n"></div></div>
+</section>
+
+<section id="multiple" class="station" hidden>
+  <h2 data-t="s7h"></h2><p class="lede" data-t="s7l"></p>
+  <div class="work">
+    <div class="controls">
+      <div class="btns" style="flex-direction:column;align-items:stretch"><button class="act" id="mt-run" type="button" data-t="run"></button><button class="act ghost" id="mt-run10" type="button" data-t="run10"></button></div>
+      <label class="check"><input type="checkbox" id="mt-b"><span data-t="bonf"></span></label>
+      <dl class="stats" id="mt-stats"></dl>
+    </div>
+    <div class="figure"><div class="legend" id="mt-leg"></div><div id="mt-chart"></div><p class="hint" data-t="pNote"></p></div>
+  </div>
+  <div class="notice"><h3 data-t="notice"></h3><div id="mt-n"></div></div>
+</section>
+
+<a class="next" id="nextlink" href="#"></a>
+</main>
+<footer data-t="footer"></footer>
+
+<script>
+const T={
+lang:'az',
+title:'Registr Metodları Laboratoriyası',
+intro:'Kolorektal xərçəngli 2000 xəstədən ibarət simulyasiya edilmiş registr. Hər stansiya registr təhlilinin necə yanlış gedə biləcəyini və bunun əvəzinə nə etmək lazım olduğunu göstərir. Parametrləri dəyişin və cavabın necə dəyişdiyini izləyin.',
+other:'English version',otherHref:'methods.html',basic:'Əsas statistika laboratoriyası',basicHref:'az.html',
+nav:['Sual → metod','Çatışmayan məlumat','Qarışdırıcı amil','Ölümsüz vaxt','Rəqabət edən risklər','Erkən aşkarlama','Çoxsaylı test'],
+notice:'Nəyə diqqət etməli',next:'Növbəti stansiya',restart:'Əvvələ qayıt',
+footer:'Bu səhifədəki bütün məlumatlar tədris üçün simulyasiya edilib və heç bir real xəstəni təsvir etmir. Həqiqi təsirlər qəsdən daxil edilib ki, hər metodu həqiqətlə müqayisə etmək mümkün olsun.',
+// station 1
+s1h:'Proqramdan deyil, sualdan başlayın',
+s1l:'Eyni registr çox fərqli suallara cavab verə bilər. Metodu sualın növü və nəticənin növü birlikdə müəyyən edir. Hər ikisini seçin.',
+qLab:'Sual hansı növdəndir?',oLab:'Nəticə hansı növdəndir?',
+qs:[['describe','Təsvir etmək'],['compare','Qrupları müqayisə etmək'],['predict','Proqnozlaşdırmaq'],['cause','Səbəbi izah etmək']],
+os:[['cont','Kəsilməz'],['bin','Bəli / xeyr'],['rate','Zamana görə tezlik'],['tte','Hadisəyədək vaxt']],
+exLab:'Belə bir registr sualı',mLab:'Metodlar',eLab:'Göstəriləcək təsir ölçüsü',wLab:'Nəyə diqqət etməli',
+s1n:'<p>Əvvəlcə sual gəlir. “Cərrahiyyə sağqalma ilə əlaqəlidirmi?” (təsvir və ya müqayisə), “Bu xəstənin riski nədir?” (proqnoz) və “Cərrahiyyə sağqalmanı yaxşılaşdırırmı?” (səbəb) eyni məlumatdan istifadə edir, amma fərqli metodlar, fərqli dəyişənlər və fərqli yoxlamalar tələb edir.</p><p>Proqnoz modellərinə yaxşı proqnoz verən istənilən dəyişən daxil edilə bilər. Səbəb modelləri isə səbəb diaqramına əsaslanmalıdır: bəzi dəyişənlərə görə düzəliş etmək lazımdır, bəzilərinə görə isə etmək olmaz.</p>',
+OUT:{
+cont:{m:'Orta qiymət (SD) və ya median (IQR); t-test və ya Mann–Whitney; xətti reqressiya',e:'Orta qiymətlər arasındakı fərq, 95% Eİ ilə'},
+bin:{m:'Pay, 95% Eİ ilə; xi-kvadrat və ya Fisher testi; logistik reqressiya',e:'Risk fərqi və risk nisbəti (logistik modeldə şans nisbəti)'},
+rate:{m:'Hadisələr ÷ şəxs-illər; yaşa görə standartlaşdırılmış göstəricilər; şəxs-vaxtla Puasson və ya mənfi binomial reqressiya',e:'Tezlik nisbəti (incidence rate ratio) və tezlik fərqi'},
+tte:{m:'Kaplan–Meyer, nisbi (xalis) sağqalma; log-rank testi; Cox reqressiyası; rəqabət edən risklər üçün kumulyativ insidens',e:'Müəyyən vaxtda sağqalma, median sağqalma, risk nisbəti (HR)'}},
+QN:{
+describe:'Səbəblərə görə düzəliş lazım deyil, amma yaş strukturu fərqli olan populyasiyaları müqayisə edəndə yaşa görə standartlaşdırın. Həmişə 95% Eİ-ni və neçə xəstənin məlumatının çatışmadığını göstərin.',
+compare:'Düzəlişsiz müqayisə təsvir kimi dürüstdür. Onu səbəb-nəticə kimi oxumayın: qruplar adətən bir neçə cəhətdən fərqlənir.',
+predict:'Yaxşı proqnoz verən istənilən dəyişəndən istifadə edin. Ayırdetmə qabiliyyətini (C-statistika) və kalibrasiyanı yoxlayın, başqa məlumatda validasiya edin. Əmsallar səbəb təsiri deyil.',
+cause:'Əvvəlcə səbəb diaqramı (DAG) çəkin. Qarışdırıcı amillərə görə düzəliş edin, mediatorlara və ya kolliderlərə görə yox. Ölümsüz vaxtı və göstərişə görə qarışdırmanı yoxlayın, həssaslıq təhlilləri aparın.'},
+EX:{
+describe:{cont:'Diaqnoz zamanı şişin median ölçüsü nə qədərdir?',bin:'Xəstələrin neçə faizinə IV mərhələdə diaqnoz qoyulur?',rate:'100 000 nəfərə yaşa görə standartlaşdırılmış insidens nə qədərdir?',tte:'Diaqnozdan sonra 5 illik sağqalma nə qədərdir?'},
+compare:{cont:'Kənd xəstələri diaqnoz zamanı daha yaşlıdırmı?',bin:'Kənd xəstələrində IV mərhələ daha tez-tez rast gəlinirmi?',rate:'İnsidens kişilərdə qadınlardan daha sürətlə artırmı?',tte:'Kənd xəstələri daha az yaşayırmı?'},
+predict:{cont:'Cərrahiyyədən sonra xəstəxanada qalma müddətini proqnozlaşdıra bilərikmi?',bin:'Cərrahiyyədən sonra 30 günlük ölümü proqnozlaşdıra bilərikmi?',rate:'Gələn il yeni halların sayını proqnozlaşdıra bilərikmi?',tte:'Bu xəstənin 5 illik ölüm riski nədir?'},
+cause:{cont:'Yeni protokol müalicəyədək vaxtı qısaldırmı?',bin:'Skrininq IV mərhələ ehtimalını azaldırmı?',rate:'Skrininq proqramı xərçəngdən ölümü azaltdımı?',tte:'Cərrahiyyə xərçəngdən ölüm riskini azaldırmı?'}},
+// station 2
+s2h:'Kimin məlumatı çatışmır və niyə?',
+s2l:'Real registrlərdə mərhələ tez-tez qeyd olunmur. Burada bütün mərhələlər məlumdur, ona görə bəzilərini qəsdən gizlədə və yalnız tam qeydlərin təhlilinin IV mərhələ payına necə təsir etdiyini görə bilərik.',
+missLab:'Mərhələsi çatışmayanların payı',mechLab:'Niyə çatışmır?',
+mechs:[['mcar','Tamamilə təsadüfi'],['mar','Yaşdan və ərazidən asılıdır'],['mnar','Mərhələnin özündən asılıdır']],
+mechD:{mcar:'Qeydiyyatçı bəzi qeydləri təsadüfən buraxıb.',mar:'Yaşlı və kənd xəstələri daha az hallarda tam mərhələləndirilir. Yaşı və ərazini görürük, ona görə də düzəliş edə bilərik.',mnar:'Ən ağır xəstələr mərhələləndirmə bitməmiş vəfat edir, ona görə IV mərhələ daha çox çatışmır. Düzəliş üçün lazım olan məlumat məhz çatışmayan məlumatdır.'},
+redraw:'Yeni təsadüfi seçim',
+barTrue:'Həqiqət (bütün xəstələr)',barCC:'Yalnız tam qeydlər',barW:'Yaş və ərazi ilə düzəldilmiş',
+axisIV:'IV mərhələli xəstələr',
+s2stats:(r)=>`<dt>Mərhələsi qeyd olunan xəstələr</dt><dd>${r.obs} / 2000</dd><dt>5 illik sağqalma, mərhələ qeyd olunub</dt><dd>${r.sObs}</dd><dt>5 illik sağqalma, mərhələ çatışmır</dt><dd>${r.sMis}</dd>`,
+s2n:{
+mcar:(r)=>`<p>Məlumat tamamilə təsadüfi çatışmayanda tam qeydlər kiçik, amma ədalətli seçmədir: ${r.cc}, həqiqət isə ${r.tr}. Dəqiqlik deyil, yalnız əminlik itir.</p>`,
+mar:(r)=>`<p>Çatışmazlıq gördüyümüz dəyişənlərdən asılıdır. Tam qeydlərə əsaslanan qiymət ${r.cc}, həqiqət isə ${r.tr}. Yaşa və əraziyə görə çəkiləndirmə (və ya çoxsaylı imputasiya) ${r.w} verir, həqiqətə yaxındır.</p><p>Mərhələsi çatışmayan xəstələrin sağqalmasını yoxlayın. Əgər digərlərindən fərqlənirsə, çatışmayanlar təsadüfi qrup deyil.</p>`,
+mnar:(r)=>`<p>Burada çatışmazlıq çatışmayan qiymətin özündən asılıdır. Tam qeydlərə əsaslanan qiymət ${r.cc}, həqiqət isə ${r.tr}; yaşa və əraziyə görə düzəliş demək olar ki, kömək etmir (${r.w}). Heç bir metod bunu tam düzəldə bilməz, yalnız daha yaxşı məlumat toplanışı.</p><p>Xəbərdarlıq işarəsi: mərhələsi çatışmayan xəstələrin sağqalması xeyli pisdir (${r.sMis}, digərlərində ${r.sObs}).</p>`},
+// station 3
+s3h:'Nəyə görə düzəliş etməli?',
+s3l:'Eyni registrdən iki səbəb sualı. Nəticə kolorektal xərçəngdən ölümdür, Cox reqressiyası ilə təhlil olunur. Düzəliş ediləcək dəyişənləri işarələyin və risk nisbətini simulyasiyaya daxil edilmiş həqiqi təsirlə müqayisə edin.',
+s3q:[['surg','Cərrahiyyə xərçəngdən ölümü azaldırmı?'],['rur','Kənddə yaşamaq xərçəngdən ölümü artırırmı?']],
+adjLab:'Düzəliş et',vars:{st:'Mərhələ',age:'Yaş',com:'Yanaşı xəstəliklər',rur:'Ərazi'},
+truthLab:'Simulyasiyada həqiqi təsir',estLab:'Qiymətləndirilmiş risk nisbəti',crude:'Düzəlişsiz',
+hrAxis:'Xərçəngdən ölüm üçün risk nisbəti (loqarifmik şkala)',
+dagL:{exp:{surg:'Cərrahiyyə',rur:'Kənddə yaşamaq'},out:'Xərçəngdən ölüm',st:'Mərhələ',age:'Yaş',com:'Yanaşı xəst.',rur:'Ərazi'},
+roleC:'qarışdırıcı amil',roleM:'mediator',
+dagHs:'Mərhələ, yaş və yanaşı xəstəliklər həm kimin əməliyyat olunduğuna, həm də kimin öldüyünə təsir edir: bunlar qarışdırıcı amillərdir.',dagHr:'Kənddə yaşamaq gec mərhələyə, gec mərhələ isə ölümə gətirir: mərhələ mediatordur. Yaş və yanaşı xəstəliklər qarışdırıcı amillərdir.',
+tvHint:'Əyrilər sadə qruplaşdırmanı göstərir. Zamanla dəyişən model hər müalicə olunan xəstəni dərmanın başladığı gün müalicəsiz qrupdan müalicə olunan qrupa keçirir.',
+s3n:{
+surg:(r)=>`<p>Düzəlişsiz təhlildə cərrahiyyə xərçəngdən ölüm riskini ${r.cut} azaldır kimi görünür (HR ${r.crude}). Bu, <b>göstərişə görə qarışdırmadır</b> (confounding by indication): cərrahlar erkən mərhələli və əməliyyata davam gətirə bilən xəstələri əməliyyat edir, bu xəstələr isə onsuz da daha yaxşı nəticə göstərərdi.</p><p>Mərhələyə görə düzəliş HR-ı ${r.st} edir. Mərhələ, yaş və yanaşı xəstəliklərlə ${r.full}, həqiqi təsirə (0.70) yaxındır. Cari modeliniz: HR ${r.cur}.</p>`,
+rur:(r)=>`<p>Düzəlişsiz təhlildə kənd xəstələrində xərçəngdən ölüm riski yüksəkdir (HR ${r.crude}). Mərhələyə görə düzəliş ${r.st} verir. Amma burada mərhələ <b>mediatordur</b>: xidmətlərdən uzaq yaşamaq gec diaqnoza, gec diaqnoz isə ölümə gətirir.</p><p>Deməli, iki rəqəm fərqli suallara cavab verir. Mərhələsiz: kənddə yaşamağın <b>ümumi</b> təsiri, səhiyyə planlaşdırıcısına lazım olan budur. Mərhələ ilə: <b>eyni mərhələdə diaqnozdan sonrakı</b> təsir, simulyasiyada təxminən 1.15. Mediatora görə düzəliş səhv deyil, amma sualı dəyişir. Cari modeliniz: HR ${r.cur}.</p>`},
+// station 4
+s4h:'Ölümsüz vaxt: qoruyucu görünən, amma heç nə etməyən dərman',
+s4l:'X dərmanı II–IV mərhələ xərçəng üçün cərrahiyyədən 1–24 ay sonra başlanır. Simulyasiyada onun <b>heç bir təsiri yoxdur</b>. Başlama tarixindən əvvəl vəfat edən xəstələr heç vaxt müalicə olunmuş sayıla bilməz, ona görə müalicə olunan qrup ölə bilmədiyi bir dövr qazanır.',
+methLab:'Təhlil',meths:[['naive','Müalicə olunan və olunmayan, diaqnozdan'],['land','Landmark təhlili'],['tv','Zamanla dəyişən ekspozisiya']],
+landLab:'Landmark nöqtəsi',months:'ay',
+legX:'X dərmanı',legNo:'X dərmanı yoxdur',
+s4tbl:'<thead><tr><th>Təhlil</th><th>Risk nisbəti (95% Eİ)</th></tr></thead>',
+s4rows:{naive:'Müalicə olunan və olunmayan, diaqnozdan',land:(m)=>`Landmark: ${m} ay`,tv:'Zamanla dəyişən ekspozisiya',truth:'Simulyasiyada həqiqət'},
+s4n:{
+naive:(r)=>`<p>Müalicə olunan xəstələrdə ölüm riski ${r.cut} aşağı görünür (HR ${r.hr}). Amma hər müalicə olunan xəstə başlama tarixinə qədər, iki ilədək, sağ qalmalı idi. Bu zəmanətli sağqalma ayları müalicə vaxtı kimi sayılır.</p><p>Bu, <b>ölümsüz vaxt qərəzidir</b> (immortal time bias), dərmanlarla bağlı registr tədqiqatlarında ən çox rast gəlinən səhvlərdən biridir.</p>`,
+land:(r)=>`<p>Landmark təhlili ${r.m}-ci ayda sağ olan hər kəs üçün saatı sıfırdan başladır və xəstələri o vaxta qədər dərmana başlayıb-başlamamalarına görə qruplaşdırır. HR ${r.hr}. Sonra başlayanlar müalicəsiz sayılır, ona görə nəticə seçilən landmark nöqtəsindən asılıdır.</p>`,
+tv:(r)=>`<p>Ən yaxşı həll: hər xəstəni dərman başlayan günə qədər müalicəsiz, sonra isə müalicə olunmuş saymaq. HR ${r.hr}, həqiqətə (1.00) yaxındır.</p><p>Bu, <b>hədəf sınaq</b> (target trial) yanaşmasını təqlid edir: hər kəsin müşahidəsi eyni nöqtədən, müalicə qərarı verilən andan başlayır.</p>`},
+// station 5
+s5h:'Rəqabət edən risklər: 1 − Kaplan–Meyer riski şişirdir',
+s5l:'Xəstələr kolorektal xərçəngdən və ya başqa səbəbdən ölə bilər. Digər səbəblərdən ölümləri senzura kimi qəbul etsək, Kaplan–Meyer elə hesab edir ki, bu xəstələr sonradan xərçəngdən ölə bilərdi. Kumulyativ insidens funksiyası onları düzgün hesablayır.',
+ageLab:'Yaş qrupu',ages:[['all','Hamısı'],['y','65-dək'],['m','65–79'],['o','80 və yuxarı']],
+yearLab:'Oxu',years:'il',
+lKM:'1 − Kaplan–Meyer, xərçəngdən ölüm',lCIF:'Kumulyativ insidens, xərçəngdən ölüm',lOther:'Kumulyativ insidens, digər səbəbdən ölüm',
+yAxisR:'Vəfat edən xəstələr',
+s5n:(r)=>`<p>${r.y} il sonra 1 − Kaplan–Meyer xəstələrin ${r.km} hissəsinin xərçəngdən öldüyünü göstərir. Kumulyativ insidens isə ${r.cif}. Fərq ${r.gap} faiz bəndidir və yaşla artır, çünki yaşlı xəstələr daha tez-tez əvvəlcə başqa səbəbdən ölür.</p><p>“Xərçəngdən ölüm riski nədir?” sualı üçün kumulyativ insidensdən istifadə edin. “Bu amil xərçəngdən ölümə təsir edirmi?” sualı üçün səbəbə görə spesifik riskdən (Cox). Populyasiya xərçəng registrlərində <b>nisbi (xalis) sağqalma</b> xəstələri ümumi əhali ilə müqayisə edir və ölüm səbəbinə ehtiyac qoymur.</p>`,
+// station 6
+s6h:'Erkən aşkarlama vaxtı: sağqalmanı artıran, amma heç kəsi xilas etməyən skrininq',
+s6l:'Simptomlara görə diaqnoz qoyulan xəstələri götürək. Təsəvvür edin ki, skrininq eyni xərçəngləri daha tez tapıb, amma müalicə heç nəyi dəyişməyib: hər kəs tam eyni gündə ölür.',
+leadLab:'Nə qədər tez aşkarlanıb',
+lSym:'Simptomlara görə diaqnoz',lScr:'Eyni xəstələr, skrininqlə tapılıb',
+yAxisS:'Sağ qalan xəstələr',xAxis:'Diaqnozdan sonra keçən illər',
+s6stats:(r)=>`<dt>5 illik sağqalma, simptomlar</dt><dd>${r.a}</dd><dt>5 illik sağqalma, skrininq</dt><dd>${r.b}</dd><dt>Ölümlər</dt><dd>Hər iki qrupda ${r.d}</dd><dt>Hər ölümün tarixi</dt><dd>Dəyişməyib</dd>`,
+s6n:(r)=>`<p>Diaqnozdan sonrakı sağqalma ${r.a}-dən ${r.b}-ə yüksəlir, amma bir ölüm belə qarşısı alınmayıb. Saat sadəcə ${r.l} tez başlayıb.</p><p>Skrininq yavaş böyüyən şişləri daha çox tapır (<b>uzunluq-vaxt qərəzi</b>, length-time bias) və bəzən heç vaxt zərər verməyəcək şişləri də tapır (<b>həddindən artıq diaqnoz</b>, overdiagnosis). Skrininqi qiymətləndirmək üçün diaqnozdan sonrakı sağqalmanı deyil, <b>bütün populyasiyada ölüm göstəricisini</b>, ideal halda randomizə olunmuş sınaqda müqayisə edin.</p>`,
+// station 7
+s7h:'Çoxsaylı test: kifayət qədər alt qrup yoxlasanız, nəsə “əhəmiyyətli” çıxacaq',
+s7l:'Y dərmanı püşkatma kimi təsadüfi paylanır və heç nə etmir. Onu registrin 20 alt qrupunda yoxlayırıq. Hər testin yalançı müsbət nəticə ehtimalı 5%-dir.',
+run:'Y dərmanını təsadüfi payla və 20 alt qrupu yoxla',run10:'10 dəfə təkrarla',
+bonf:'Bonferroni düzəlişini tətbiq et (p < 0.0025)',
+sigLab:'Əhəmiyyətli',nsLab:'Əhəmiyyətsiz',
+hrAxis7:'Ölüm üçün risk nisbəti, Y dərmanı və dərmansız (loqarifmik şkala)',
+s7stats:(r)=>`<dt>Bu dəfə əhəmiyyətli alt qruplar</dt><dd>${r.k} / 20</dd><dt>Təkrarların sayı</dt><dd>${r.n}</dd><dt>Ən azı bir “tapıntı” olan təkrarlar</dt><dd>${r.n?r.any+' ('+r.pc+')':'—'}</dd>`,
+s7n:(r)=>`<p>p < 0.05 həddi ilə 20 testdə ən azı bir yalançı müsbət nəticə ehtimalı təxminən 64%-dir. ${r.bonf?'Bonferroni düzəlişi ilə yalançı müsbət nəticələr nadir olur, amma kiçik real təsirləri qaçırmaq riski artır.':'Bonferroni düzəlişini yandırın və yenidən yoxlayın.'}</p><p>Alt qrup nəticələri əvvəlcədən planlaşdırılmalı, qarşılıqlı təsir testi ilə yoxlanmalı və təkrarlanana qədər fərziyyə kimi qəbul edilməlidir. Eyni qayda biri “alınana” qədər çoxlu model və ya nəticə sınamağa da aiddir.</p>`,
+SG:['Bütün xəstələr','Kişilər','Qadınlar','Şəhər','Kənd','65-dək','65–79','80 və yuxarı','I mərhələ','II mərhələ','III mərhələ','IV mərhələ','Yanaşı xəstəlik yoxdur','1 yanaşı xəstəlik','2+ yanaşı xəstəlik','Skrininqlə aşkarlanıb','Simptomlarla aşkarlanıb','Əməliyyat olunub','Əməliyyat olunmayıb','2018-ci ildən sonra diaqnoz'],
+pNote:'p-dəyərləri log-rank testinə əsaslanır'
+};
+
+const RAW={"age":[88,34,79,69,83,72,88,68,62,74,73,64,65,76,76,63,64,48,86,66,83,73,89,85,72,84,58,82,52,72,80,70,64,59,64,80,78,65,54,75,52,62,60,76,71,73,71,61,74,84,68,75,67,79,75,78,72,86,64,64,61,75,61,61,76,81,74,38,58,56,55,64,88,65,60,76,69,69,60,68,73,47,50,80,77,62,57,66,55,64,86,69,81,66,72,83,53,64,66,71,85,76,52,65,58,58,90,56,71,60,77,72,69,67,81,58,60,56,83,65,57,63,95,67,77,73,68,60,64,64,44,95,78,69,66,59,78,66,73,53,72,90,65,77,68,80,80,69,62,71,68,61,73,73,58,67,95,77,69,95,63,41,47,51,71,79,44,80,54,71,73,73,68,70,55,71,79,78,95,80,76,86,71,54,43,82,74,77,64,72,89,72,56,63,83,56,40,43,53,77,69,60,54,67,66,62,65,60,88,42,69,57,76,65,72,74,70,79,53,78,66,72,85,80,90,43,57,79,56,66,87,78,57,73,75,69,67,70,51,69,57,72,73,58,75,72,68,76,65,65,69,67,81,42,65,46,62,71,68,78,71,37,55,85,85,69,50,91,44,71,67,70,54,63,79,62,52,67,68,66,58,73,66,54,69,67,69,48,59,72,77,71,69,75,78,87,73,61,73,46,68,63,67,73,68,52,64,59,68,72,57,76,82,65,76,52,62,79,49,62,58,81,81,61,69,39,77,72,83,42,72,64,39,60,67,77,70,62,73,67,61,57,70,70,88,63,86,72,81,58,58,65,78,70,76,71,79,70,62,74,69,87,66,69,65,81,78,75,54,51,71,76,84,48,66,49,57,66,79,62,60,64,82,95,51,65,63,81,73,85,57,68,63,56,66,55,92,73,57,61,87,63,76,74,80,75,66,61,48,67,70,64,66,55,92,62,57,61,66,76,41,74,61,66,79,76,61,67,89,83,78,68,79,72,62,57,74,72,81,63,83,64,82,74,62,58,67,65,78,60,52,68,89,86,61,65,72,61,65,65,56,61,63,71,55,69,57,59,56,95,82,83,77,65,69,71,73,75,85,35,62,75,64,66,84,70,88,68,71,56,46,63,69,64,53,75,69,68,59,86,84,71,67,71,87,95,68,63,48,95,56,78,74,83,59,50,70,73,81,49,63,65,53,66,77,68,52,72,77,74,77,50,73,75,64,67,60,82,65,58,70,69,75,59,61,72,93,73,53,70,59,48,60,62,73,83,81,77,63,70,68,84,61,62,85,74,63,70,70,70,77,72,66,62,49,63,81,71,61,65,59,71,90,88,81,77,66,54,68,63,77,70,62,73,95,58,81,75,67,60,68,71,77,76,72,61,72,63,57,78,61,55,69,47,67,73,63,71,92,84,78,75,62,67,65,68,69,59,86,57,72,79,68,61,68,89,75,65,74,66,47,71,79,81,67,52,81,66,76,80,72,67,61,63,68,63,72,46,57,68,60,62,55,75,86,57,81,52,69,46,73,68,69,81,74,67,59,68,60,63,84,77,71,75,52,69,49,60,72,72,75,69,68,67,83,82,51,69,82,65,70,61,54,69,63,65,51,54,66,62,73,55,75,73,68,74,66,64,66,52,66,75,49,74,59,62,67,69,81,65,85,67,72,74,59,54,68,74,76,63,86,65,59,80,80,57,76,53,68,92,82,76,75,59,72,73,57,70,74,71,73,66,56,69,47,61,80,88,73,42,83,74,66,77,75,55,54,80,43,75,72,79,88,83,86,78,74,81,69,59,68,51,63,91,74,67,62,49,63,60,69,70,68,48,85,73,69,65,73,82,75,56,55,42,70,76,82,70,77,58,74,67,61,50,81,43,75,59,75,62,76,66,56,62,50,71,79,73,69,82,55,74,68,63,74,55,66,72,55,65,74,78,58,78,65,69,62,77,60,71,72,76,57,76,68,84,64,62,67,65,66,54,45,52,61,73,64,57,66,69,95,82,70,52,66,65,74,91,67,46,67,49,77,80,72,52,66,81,57,61,71,73,69,72,70,62,67,71,56,70,69,73,72,56,54,71,66,69,62,54,71,67,75,80,80,79,57,45,61,55,53,75,50,78,80,95,79,91,61,60,79,53,80,65,46,88,56,95,52,59,70,68,51,69,70,73,50,61,67,77,70,64,63,84,59,71,44,87,73,49,75,83,77,69,77,60,65,64,69,56,83,67,56,66,72,68,80,64,59,73,82,57,50,61,67,57,70,58,78,55,58,69,75,78,60,68,74,84,58,54,73,65,83,68,71,59,71,81,65,55,78,64,68,60,78,60,62,68,66,43,73,55,71,63,66,60,56,69,70,79,74,60,81,92,76,66,57,69,52,76,64,61,71,54,49,63,81,58,77,47,67,73,87,48,67,58,71,62,69,59,62,72,84,70,69,63,85,46,46,59,72,78,74,76,69,62,56,73,57,72,76,61,63,62,75,69,60,71,84,71,69,63,57,68,68,64,81,65,66,70,73,48,71,81,55,72,62,57,71,67,45,61,77,61,60,64,63,76,58,55,72,79,75,77,61,52,60,68,49,64,74,60,89,76,55,55,60,76,73,62,70,77,73,50,56,58,49,77,61,61,59,71,74,75,81,58,86,95,62,64,74,81,65,59,91,62,38,74,79,87,87,95,62,57,52,87,63,50,45,69,63,71,59,60,73,66,74,67,65,72,64,70,73,62,67,69,75,70,71,73,64,72,60,48,72,46,66,85,76,57,76,70,59,67,62,64,72,51,77,90,66,57,63,81,62,73,93,60,69,62,64,69,60,73,70,81,76,72,84,66,75,61,84,60,79,60,71,57,60,58,73,74,77,73,66,76,86,65,61,75,91,68,65,58,61,59,58,81,83,70,70,78,69,70,76,69,83,95,69,72,60,65,70,74,67,56,74,64,74,67,68,69,46,83,60,73,76,63,55,76,59,69,74,64,51,62,75,60,79,52,59,50,59,86,75,66,62,81,67,58,86,54,71,76,79,90,78,61,81,72,55,57,60,45,73,75,74,59,68,81,72,67,60,68,82,69,93,95,76,50,65,82,62,61,68,95,63,47,71,73,76,69,72,63,79,68,74,60,83,71,63,69,56,61,77,75,77,76,65,69,89,67,51,68,63,67,68,57,72,66,74,60,57,63,86,48,80,67,80,63,72,71,91,66,70,59,71,59,66,72,74,57,58,80,62,69,64,50,66,66,87,47,62,74,62,44,74,69,58,56,60,69,65,60,71,79,61,84,68,74,72,73,70,42,57,77,56,68,50,60,84,70,58,60,48,72,64,75,75,63,56,53,62,67,82,56,71,55,60,75,72,61,59,78,64,63,55,94,87,72,91,72,63,73,82,55,81,80,84,73,79,48,67,79,74,70,54,66,49,65,71,62,73,68,77,64,50,54,59,68,69,60,69,61,75,53,81,71,64,56,74,62,75,88,70,71,74,63,90,66,76,73,63,84,73,62,62,48,58,79,79,60,77,80,78,84,49,72,59,77,62,71,79,53,63,62,69,52,78,91,66,75,40,56,76,72,76,83,70,66,64,70,45,85,45,51,69,79,74,85,63,61,74,56,70,74,71,46,65,46,77,63,79,82,53,78,72,84,54,54,59,48,69,60,70,72,77,53,76,76,57,61,52,81,82,58,67,72,75,67,86,57,77,69,71,60,49,62,73,59,49,66,67,57,66,72,70,78,81,67,59,49,79,71,79,59,69,59,58,52,65,73,76,70,65,90,85,79,69,82,59,54,74,69,79,59,71,56,64,73,67,57,52,63,58,52,69,58,82,90,80,95,54,49,66,48,69,77,76,78,65,67,70,67,78,63,67,60,78,69,69,62,48,63,44,67,54,82,61,67,62,55,51,40,60,45,80,53,61,67,66,80,67,62,66,84,76,46,65,58,68,74,68,74,86,49,67,68,73,69,78,67,72,51,70,54,74,87,67,73,76,83,76,81,62,67,52,92,55,78,70,69,55,68,69,73,64,71,58,81,61,95,65,61,70,67,80,82,62,61,60,74,79,76,67,69,76,82,68,82,65,71,81,59,50,57,67,57,67,84,65,83,78,57,79,78,79,71,72,63,59,68,76,62,87,64,72,54,86,77,83,56,85,74,62,65,53,67,79,60,73,56,40,67,85,82,62,83,80,73,65,80,68,65,80,61,76,85,61,71,74,49,63,62,63,59,82,58,67,75,85,51,54,57,65,78,67,70,85,65,70,90,77,62,61,81,56,59,77,83,87,58,74,32,59,95,86,76,58,55,81,67,60,77,76,61,64,93,58,80,61,59,57,67,69,77,61,73,63,61,76,74,52,70,49,57,86,83,66,75,82,87,87,60,68,69,42,60,73,66,61,55,62,68,65,81,77,54,78,68,76,61,78,60,79,68,65,54,50,78,56,55,72,68,74,54,45,58,79,68,73,74,70,70,66,70,72,61,75,68,67,66,78,66,81,57,74,51,69,62,63,57,68,74,48,67,70,75,72,56],"fem":[1,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,1,0,0,0,0,1,0,1,1,0,1,0,0,0,1,1,1,0,1,1,1,1,1,0,0,1,0,1,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,1,1,0,1,1,0,1,1,0,1,1,0,0,1,1,0,0,0,1,0,1,0,1,0,0,1,0,1,0,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1,1,1,0,1,1,1,0,1,0,0,1,0,1,0,1,1,0,0,0,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,0,0,1,1,0,1,1,0,0,0,0,1,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,1,1,0,1,1,1,0,0,0,0,0,1,1,0,1,1,0,1,1,0,1,0,0,0,0,1,0,0,1,1,0,1,1,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0,1,0,1,0,1,1,1,0,0,0,0,1,0,0,1,1,1,1,1,0,0,0,0,0,1,1,0,0,1,0,0,1,1,1,1,0,0,1,0,1,1,0,1,0,1,1,0,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1,1,0,1,1,1,0,0,0,1,1,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,0,1,0,0,1,1,0,1,0,1,0,0,0,1,1,1,1,0,0,1,0,0,0,0,0,1,0,1,1,0,1,1,1,0,1,1,0,1,0,1,1,1,0,0,1,1,1,1,0,1,0,1,0,0,1,1,0,1,1,1,1,0,1,1,0,1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,1,0,0,0,1,1,1,1,1,1,1,0,0,1,0,1,0,1,1,0,0,1,0,0,0,0,1,1,0,1,0,1,0,1,0,0,0,1,1,1,0,1,1,1,0,1,1,0,0,1,1,0,0,0,1,0,1,0,1,1,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,0,1,1,1,0,0,1,0,0,1,0,1,0,1,0,0,1,1,1,0,0,0,1,0,0,0,0,0,1,0,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,0,1,0,1,0,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,1,0,0,1,0,1,1,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,1,1,1,1,0,0,0,1,0,1,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0,1,0,0,0,1,1,1,0,1,1,1,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,1,0,1,1,0,1,1,0,0,0,1,0,0,0,1,1,0,1,1,0,1,1,0,0,0,0,1,0,1,0,1,1,0,1,1,1,0,1,1,0,1,0,1,1,0,1,0,0,0,1,0,1,0,0,0,0,1,1,0,1,0,0,1,0,1,0,1,1,0,1,1,0,0,1,0,1,1,0,1,1,1,1,1,0,0,1,0,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,1,1,0,0,1,0,0,1,0,0,0,0,0,1,1,1,0,0,1,1,0,1,0,1,1,0,1,1,1,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1,0,0,1,0,0,1,0,0,1,1,1,0,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,1,1,1,0,1,1,0,0,0,1,1,0,1,0,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0,1,0,1,1,0,1,0,1,0,0,0,1,1,0,0,1,1,0,1,0,1,1,1,1,0,0,1,0,1,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,1,1,0,0,0,1,0,1,0,0,1,1,1,1,0,0,1,0,1,1,0,1,1,1,0,1,1,1,0,0,1,0,1,1,0,1,1,0,0,0,1,1,0,0,0,1,0,1,1,0,0,0,0,0,0,1,0,1,0,0,1,1,0,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,0,0,0,1,1,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,1,0,0,1,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,1,0,1,1,0,0,0,0,1,1,0,1,1,0,0,0,1,0,1,0,1,1,0,0,1,1,0,1,0,1,0,1,0,1,0,0,0,1,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,0,1,1,0,1,0,1,1,0,1,0,0,0,1,1,0,1,0,1,1,0,0,1,0,1,0,0,0,0,1,1,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,0,1,1,0,1,0,0,0,1,1,1,1,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,0,1,1,0,0,1,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,1,0,0,1,0,1,0,0,0,0,1,0,1,0,0,1,1,1,0,1,1,1,0,1,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,1,1,0,0,1,0,1,0,0,1,0,0,0,1,1,0,1,0,1,0,0,0,1,1,0,1,0,1,0,0,0,0,1,1,0,1,0,1,0,0,1,0,1,0,0,0,0,1,0,1,0,1,1,0,0,0,0,1,0,0,1,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1,0,1,0,1,0,1,0,1,1,0,0,0,0,1,1,1,1,1,0,0,0,1,1,0,0,0,1,1,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,1,1,1,0,0,0,1,1,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,0,1,0,1,0,1,0,1,0,0,1,0,0,1,0,0,1,1,0,1,0,1,0,0,0,0,1,1,1,1,0,1,0,0,0,1,1,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,1,0,1,1,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,1,1,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,1,0,1,0,0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,0,1,0,1,1,1,0,1,0,1,0,0,1,1,1,1,0,0,0,1,1,1,1,1,0,1,0,0,1,0,0,1,0,0,1,0,1,0,0,1,1,0,0,0,0,1,1,0,0,0,1,1,0,0,0,0,1,0,1,0,0,1,0,1,1,1,1,1,1,0,1,1,0,1,0,0,1,1,1,1,1,0,1,1,1,0,0,1,1,1,0,1,1,0,1,0,1,0,0,1,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,1,1,1,1,1,1,0,0],"rur":[1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,1,0,1,0,1,1,0,0,1,0,0,1,0,0,1,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0,1,0,1,0,1,0,0,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,1,1,1,1,1,0,0,1,0,0,0,0,0,1,1,0,0,1,1,0,1,0,1,1,0,0,1,0,1,1,1,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,0,1,1,1,0,1,1,1,0,0,0,0,1,1,0,1,0,1,1,0,1,0,0,0,1,0,0,0,0,1,0,0,1,1,0,1,1,1,0,1,0,0,1,1,1,0,1,0,1,0,1,1,1,1,0,1,0,0,0,1,1,0,0,1,0,0,0,1,0,0,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1,1,0,0,1,0,1,1,1,1,0,0,1,0,0,0,1,0,0,0,1,1,0,1,0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,0,1,0,0,1,1,1,1,0,1,0,0,0,1,0,0,1,1,0,1,0,0,0,0,0,0,1,1,1,1,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,1,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,1,0,0,0,1,1,0,0,1,1,1,1,0,1,1,1,1,0,1,0,0,0,0,0,0,1,1,0,1,1,1,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,1,0,1,1,1,1,0,0,1,0,0,1,1,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,1,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,0,1,1,1,1,1,0,0,1,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,0,1,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,1,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,1,1,1,0,1,1,1,0,1,0,0,0,1,0,1,1,1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,1,1,0,1,0,1,0,0,1,1,0,1,1,0,1,0,0,1,1,0,0,0,1,0,0,1,1,1,1,0,1,0,1,1,1,0,0,1,0,1,0,0,0,1,1,0,0,0,0,1,1,0,1,1,0,1,0,0,1,0,0,1,0,0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,1,0,1,1,1,0,1,0,1,1,0,0,0,1,0,0,1,1,1,1,1,0,0,0,0,0,0,1,0,1,1,0,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,1,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,1,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,1,0,1,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,0,1,0,1,1,0,1,0,0,0,1,1,1,1,0,0,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,1,0,0,0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0,1,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,1,0,1,0,1,0,0,0,0,1,0,1,0,1,0,0,0,1,0,0,1,1,0,0,0,0,1,0,1,0,1,0,0,0,1,0,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,1,1,1,0,1,0,0,1,0,0,1,0,0,1,0,0,0,0,0,1,1,1,1,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,0,1,1,0,1,0,0,0,1,1,0,1,0,0,0,1,0,0,1,0,1,1,0,1,0,0,0,0,1,0,0,1,0,0,1,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,0,0,1,1,0,1,1,0,0,0,0,1,0,0,1,1,1,0,0,1,0,0,0,1,0,0,1,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,1,0,1,1,0,0,1,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,1,1,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,0,1,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,1,1,0,1,0,1,0,0,0,0,1,0,1,0,0,1,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,0,0,0,0,1,1,0,1,1,1,1,0,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,1,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,1,1,1,0,0,1,1,0,1,0,0,0,1,0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,1,0,1,1,0,0,1,0,0,1,0,1,1,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,0,1,0,1,1,0,1,1,0,1,0,0,0,0,0,0,0,1,1,0,1,1,1,1,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,1,1,0,0,1,0,0,1,1,1,0,1,0,0,0,0,1,1,0,0,0,0,1,1,1,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,1,0,0,1,1,0,1,1,0,0,0,0,1,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,1,1,0,0,0],"com":[0,0,1,0,2,0,0,0,1,0,0,0,0,0,1,0,0,0,2,0,0,1,1,1,0,1,0,0,0,0,1,0,0,0,1,2,0,0,0,2,0,0,0,1,0,0,0,0,2,1,0,0,0,2,0,0,0,2,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,1,0,0,0,1,0,0,0,1,0,0,1,1,0,1,0,0,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,2,0,0,0,0,1,0,0,0,0,2,0,0,0,1,0,0,0,1,0,2,0,0,1,0,1,0,2,1,0,0,1,0,2,0,1,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,2,1,0,1,0,1,1,2,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,2,1,0,0,1,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,2,0,1,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,2,0,1,2,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,2,0,0,1,2,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,2,0,0,0,1,1,1,2,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,2,2,0,0,0,0,0,1,0,2,0,0,0,2,0,1,0,0,2,1,0,0,2,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,1,2,0,0,0,0,0,0,0,2,2,2,0,0,2,0,1,0,0,1,0,0,0,0,2,2,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0,0,2,0,0,0,0,0,1,2,2,0,1,0,0,0,0,0,0,0,2,2,1,0,0,2,2,0,1,2,1,0,0,0,0,0,1,0,0,0,1,0,2,1,0,0,0,0,1,2,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,2,0,0,1,2,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,1,0,1,2,0,0,0,1,0,1,0,0,0,0,0,2,1,0,0,2,0,0,0,0,0,0,1,0,0,2,0,2,0,0,0,0,2,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,2,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,2,0,0,0,0,0,0,1,0,2,0,0,0,0,0,1,1,1,2,0,0,2,0,0,0,0,0,0,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,2,1,1,0,1,0,0,0,2,0,0,0,0,2,0,0,2,0,1,0,0,0,0,1,0,0,2,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,2,0,1,2,1,0,1,1,0,0,0,1,0,1,0,0,1,0,2,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,2,1,0,0,0,0,1,2,0,0,0,0,0,0,1,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,2,1,0,0,0,0,0,1,1,0,0,1,1,1,0,0,2,0,1,1,1,1,0,2,1,0,0,0,0,0,2,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,1,0,2,1,0,0,1,0,2,0,0,0,2,0,0,0,0,2,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,1,0,0,2,0,0,0,0,2,0,1,0,0,1,0,0,0,0,1,0,1,2,0,0,0,0,0,2,0,0,1,0,0,1,0,0,2,0,0,1,2,0,0,0,0,0,2,0,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,2,1,1,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,1,1,1,0,0,0,2,0,0,0,2,1,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,1,0,2,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,0,1,1,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,2,1,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,2,0,0,0,0,0,0,1,0,2,0,0,0,1,0,0,0,1,0,1,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,1,2,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,2,0,0,1,0,2,1,0,0,0,0,1,2,0,0,0,0,0,0,0,1,0,0,0,0,2,2,1,2,0,0,2,0,1,0,2,0,0,0,0,1,1,0,0,1,0,0,1,0,0,0,0,0,0,2,1,2,0,0,0,1,2,0,0,0,1,0,0,0,0,2,2,0,0,0,0,1,0,1,0,0,0,1,1,0,2,0,0,0,2,1,0,1,2,2,0,1,0,0,2,0,0,1,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,2,0,0,2,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,2,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,1,0,2,0,0,0,0,2,0,0,0,0,1,1,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,2,1,0,0,0,2,1,0,0,0,0,0,0,2,0,0,0,1,1,2,0,0,0,0,0,1,1,0,0,0,0,0,2,1,0,1,0,1,0,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,2,0,0,1,2,0,1,1,0,0,2,1,1,1,0,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,2,1,0,0,0,0,0,0,2,0,0,1,0,0,0,2,0,1,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,0,0,0,2,0,0,0,0,1,2,0,0,0,1,0,2,2,1,1,0,0,0,1,0,0,0,1,0,2,1,0,0,0,0,0,0,1,1,1,2,0,1,0,0,0,1,2,1,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,1,2,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,0,2,0,0,0,2,0,0,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1,0,2,0,0,0,0,0,2,0,0,0,0,1,1,0,2,0,0,0,2,0,0,0,2,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,1,0,1,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,2,2,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1],"scr":[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,1,0,0,0,0,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,0,0,1,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,1,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,1,1,0,0,0,1,0,1,1,1,0,0,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,0,0,0,0,1,0,1,1,1,0,0,1,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,1,0,0,1,0,1,1,0,1,0,0,0,1,0,0,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,1,0,1,0,0,0,0,1,0,0,0,1,0,1,0,1,0,1,0,0,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,0,1,0,1,0,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,1,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,1,0,1,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,1,0,0,1,0,0,0,1,1,1,0,0,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0,1,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,0,0,0,0,1,0],"st":[2,2,2,4,4,1,3,3,2,3,4,2,1,3,1,2,4,1,2,1,3,1,4,4,1,4,3,2,3,2,2,3,3,3,4,2,2,1,2,3,1,4,2,3,1,4,3,2,1,3,2,1,1,1,4,3,2,2,1,4,3,4,1,2,2,3,4,4,4,1,1,3,3,1,2,3,1,2,4,2,1,2,4,3,3,1,3,1,3,2,4,2,1,4,3,2,2,1,1,2,3,4,4,4,4,4,3,1,1,3,2,2,1,3,3,1,4,2,1,2,3,1,2,3,1,2,2,1,1,4,1,4,4,4,3,4,3,2,3,2,3,4,2,2,2,3,1,3,2,1,4,1,4,3,1,4,1,2,4,4,3,3,1,3,3,3,3,3,1,4,3,3,4,2,3,4,1,3,4,4,4,3,1,2,2,1,2,3,1,3,4,3,1,3,4,3,3,4,1,2,3,2,2,1,4,4,3,1,4,3,2,4,4,3,1,1,3,2,2,3,1,1,3,1,1,1,1,1,1,1,1,3,2,1,2,3,3,2,3,2,1,4,1,4,4,3,3,1,1,1,4,3,3,2,1,2,1,4,4,3,3,1,2,4,3,4,2,4,4,2,2,4,2,3,2,3,1,2,4,1,3,3,2,4,4,1,2,1,3,3,3,4,1,1,2,3,4,1,3,1,2,4,2,4,3,1,1,4,1,1,2,4,3,3,2,2,2,2,3,2,3,2,3,1,1,2,2,2,3,4,1,2,2,4,3,1,1,4,3,3,3,2,1,1,3,1,1,4,4,3,1,1,3,1,2,1,3,4,4,2,4,2,1,3,1,2,3,3,1,3,4,2,3,4,2,3,1,3,1,4,2,3,2,4,3,1,4,3,4,3,2,2,3,2,4,2,1,2,2,1,2,1,3,2,3,4,4,1,2,2,2,2,1,2,4,2,2,3,2,3,3,1,4,1,3,4,4,4,4,3,4,4,4,3,2,2,4,3,4,4,3,3,3,1,3,1,1,2,4,4,1,3,4,3,3,2,3,3,3,2,4,3,1,4,4,3,3,1,2,2,1,4,2,1,1,3,2,4,3,2,3,3,3,4,4,3,4,4,2,4,2,4,2,1,2,2,2,3,3,3,2,1,4,2,4,1,3,1,3,3,1,4,3,2,2,4,4,3,1,2,2,4,2,2,2,4,1,3,2,1,2,2,2,4,3,2,1,2,3,3,2,2,3,2,3,3,1,4,1,2,3,4,3,4,4,1,1,2,1,2,3,4,1,3,3,3,1,4,3,3,3,1,3,4,4,4,3,2,3,1,2,3,3,4,3,1,4,4,2,3,2,4,2,3,3,1,2,4,1,4,1,2,2,2,2,3,3,3,3,4,2,4,1,2,4,4,2,2,4,3,3,3,2,3,4,1,4,3,4,2,2,2,1,4,3,4,1,3,2,2,2,1,2,4,2,1,2,4,1,4,3,3,2,1,2,2,3,4,2,3,1,4,2,4,3,4,3,2,1,4,4,4,2,3,4,4,2,1,2,2,1,1,3,4,3,4,3,3,3,2,2,1,2,3,2,4,2,1,3,1,3,1,2,1,3,1,1,3,3,3,3,1,1,3,4,2,2,3,2,2,2,4,4,3,2,2,3,2,4,2,4,1,2,1,1,4,4,2,2,4,3,4,1,4,4,4,2,2,4,2,4,4,3,1,4,1,1,1,3,4,1,4,2,3,3,1,3,4,1,2,3,2,1,2,1,4,1,2,3,1,1,1,4,4,3,3,2,2,1,3,4,3,2,4,3,2,3,4,2,3,3,1,1,2,1,3,2,1,3,1,2,3,4,1,2,4,2,4,2,4,1,1,2,4,2,1,4,3,4,3,4,2,1,1,1,1,3,1,1,2,1,2,3,3,2,3,2,1,2,3,3,2,4,2,4,4,2,3,3,2,4,2,1,2,2,2,4,2,3,2,2,4,2,1,4,2,3,3,1,1,2,1,4,2,4,2,1,3,3,3,3,4,4,2,1,2,2,3,1,3,2,4,2,3,2,4,2,1,1,3,2,3,4,4,1,1,3,3,2,3,2,2,3,4,4,3,1,4,1,2,4,3,4,3,3,4,4,1,3,2,3,3,2,4,4,4,4,4,1,1,2,2,2,3,1,3,4,4,3,1,2,2,1,1,1,4,1,1,3,3,2,3,2,1,3,3,2,1,3,4,4,3,1,1,4,2,3,3,2,2,1,3,2,3,1,3,1,3,3,4,2,4,3,2,3,4,2,2,3,3,3,4,4,3,2,4,3,3,3,4,4,1,3,2,3,3,3,2,4,2,4,1,2,2,1,1,4,3,3,3,1,2,1,3,2,2,2,2,2,2,4,4,2,2,4,1,4,4,4,3,4,2,1,3,4,4,2,1,1,4,3,3,4,4,2,1,4,2,4,3,2,3,2,4,3,1,2,4,3,3,4,1,1,2,2,2,2,2,2,1,4,3,3,1,4,2,3,2,2,2,2,4,2,2,2,3,1,3,2,4,3,3,1,3,4,4,4,2,1,2,4,3,3,2,2,1,2,4,2,3,3,1,1,2,3,3,4,1,2,4,1,4,3,4,4,1,3,1,2,2,3,4,2,1,1,2,1,3,1,2,1,3,4,4,3,3,3,3,3,2,2,2,1,2,3,2,2,2,4,4,2,4,2,1,1,1,3,2,4,1,1,3,1,1,3,1,4,1,2,1,4,3,1,2,1,4,2,1,2,2,3,2,2,3,2,3,4,4,1,3,3,4,4,1,3,3,2,3,3,1,4,3,2,2,1,2,3,4,3,3,3,1,2,3,2,1,2,2,4,3,4,2,1,3,2,1,3,2,2,3,1,3,4,4,1,1,3,3,2,4,1,4,3,3,3,4,1,2,1,2,4,3,1,3,1,4,3,1,4,1,4,1,2,1,1,3,4,3,3,1,3,4,1,1,4,3,4,1,3,4,1,3,2,2,4,3,2,3,2,1,3,2,3,4,2,1,2,1,1,3,4,3,1,4,3,3,2,4,3,1,2,2,2,1,4,4,1,3,2,4,4,1,4,3,3,4,3,3,2,3,4,3,4,1,2,4,3,1,3,3,2,1,4,1,3,1,4,3,4,2,1,2,2,2,3,1,4,2,2,2,3,1,3,1,3,2,2,3,1,1,2,2,2,3,3,1,3,4,4,3,1,1,4,3,1,1,4,2,3,1,4,4,3,4,1,1,3,3,3,2,3,2,2,2,3,1,3,3,1,2,2,1,3,3,3,2,4,1,3,3,3,4,3,2,1,2,3,3,4,3,2,2,4,3,1,1,2,1,3,3,3,3,1,3,2,4,3,2,1,2,1,4,2,3,1,4,4,3,4,2,4,3,1,4,4,4,1,2,3,1,3,3,4,1,2,1,2,2,1,2,2,2,2,1,4,1,3,1,1,3,1,3,2,2,4,2,2,4,4,2,1,3,4,2,3,3,2,3,3,2,2,1,3,2,1,3,3,2,2,1,1,2,3,4,2,4,3,1,3,3,2,1,2,3,4,3,2,3,3,3,4,2,1,3,3,2,1,2,1,2,3,2,2,3,1,2,4,2,2,2,4,1,3,1,3,2,1,2,2,3,1,2,3,4,1,1,2,4,2,3,2,2,2,3,3,2,4,4,4,3,2,1,4,3,3,1,1,1,4,1,2,1,4,2,3,1,3,2,3,3,1,2,2,2,3,3,2,2,3,2,3,1,4,1,1,4,4,3,1,4,4,3,1,3,2,2,3,3,3,4,3,2,3,4,2,2,2,2,2,4,2,2,1,3,3,1,3,3,4,1,1,2,3,3,4,1,3,4,4,3,4,3,2,3,2,3,3,2,1,4,1,1,1,2,3,4,3,4,4,1,3,4,1,3,1,4,2,3,2,3,3,4,1,3,2,4,1,2,2,3,2,1,4,3,1,2,4,4,3,4,4,2,3,1,1,3,1,2,3,1,1,2,3,2,2,2,2,1,1,1,2,4,4,4,3,2,3,4,2,2,3,1,3,3,2,1,4,3,4,3,3,2,3,1,3,1,3,1,2,4,2,3,2,1,3,4,1,2,2,3,1,3,3,3,4,3,3,2,3,4,3,4,3,3,3,2,2,1,4,3,2,1,2,1,4,3,4,3,4,1,2,4,1,3,3,2,3,4,3,2,4,3,4,3,2,3,3,3,1,3,1,2,3,4,4,2,1,2,3,2,1,4,2,1,1,2,2,4,1,4,2,1,2,4,3,4,1,1,1,3,4,1,3,3,3,2,3,2,3,4,2,3,1,4,3,4,1,2,1,2,2,4,4,4,3,4,3,1,4,2,2,3,3,2,1,2,3,4,4,4,4,2,2,3,3,4,2,3,3,3,4,3,2,3,2,2,2,2,2,3,4,4,2,4,2,3,3,1,4,1,1,2,3,1,1,2,2,1,2,2,3,1,4,2,3,2,2,2,2,4,1,3,4,4,3,2,2,3,2,3],"sg":[1,1,1,0,0,1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1,1,0,1,1,1,0,1,1,1,1,0,1,1,0,1,1,0,0,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1,1,0,1,0,0,1,1,1,1,1,0,1,0,0,1,1,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,0,0,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,0,0,0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,0,1,0,1,0,1,1,0,0,1,1,0,0,1,0,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,0,0,1,1,1,1,0,0,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,0,0,1,0,1,1,0,1,1,0,1,1,1,0,1,1,0,1,1,1,1,1,1,0,1,1,0,1,1,0,1,0,1,1,0,0,1,0,0,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,1,0,0,0,1,0,1,0,0,0,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,0,0,1,0,0,1,1,1,1,1,1,1,1,1,0,0,1,0,1,0,1,0,1,1,1,1,1,1,0,1,0,1,0,0,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,0,1,1,1,0,0,1,1,0,1,0,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,0,1,1,0,0,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,0,1,0,0,0,0,1,0,0,1,1,0,1,1,0,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,1,0,1,1,1,0,1,1,1,1,0,1,0,0,1,1,1,1,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,0,0,1,0,0,0,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,1,0,1,1,1,1,0,0,1,1,0,1,0,1,0,0,0,1,1,0,0,0,0,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,0,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1,1,0,0,0,1,1,1,1,1,0,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1,0,1,0,0,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,1,1,1,0,1,0,1,0,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,0,1,0,0,1,1,0,1,1,0,1,0,1,0,0,0,0,0,1,1,1,1,0,0,1,0,0,1,1,0,1,1,1,1,1,1,0,1,1,1,1,0,1,1,0,1,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,1,1,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,0,0,1,1,0,0,1,1,1,1,0,0,1,0,0,1,0,1,0,0,1,1,1,1,1,0,1,0,1,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,0,0,0,1,0,1,0,1,1,0,1,1,1,0,1,1,0,0,1,1,0,1,0,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,1,0,0,1,1,1,0,0,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,0,1,1,1,0,1,1,0,1,0,1,0,1,1,1,1,1,0,1,0,1,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,0,1,0,1,0,0,1,1,1,1,1,0,1,0,0,1,1,1,1,1,0,0,1,0,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,0,1,0,0,1,1,1,1,1,0,1,0,1,1,1,1,1,0,0,1,0,0,0,0,1,0,1,1,0,1,0,1,1,0,1,1,0,1,1,1,1,0,1,1,0,1,0,1,1,0,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1,0,1,0,1,1,0,1,1,0,1,1,1,0,1,1,1,1,1,1,0,0,0,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,0,1,0,0,1,1,0,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,0,0,0,1,1,0,1,1,1,0,1,0,1,0,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,0,0,1,1,1,1,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,0,1,0,0,1,1,0,1,1,1,0,0,1,0,1,1,1,1,0,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,1,0,0,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,1,0,1,1,1,0,1,0,1,0,1,1,1,1,1,0,0,1,0,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,0,0,1,1,1,1,1,1,1,0,0,0,0,1,1,0,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,0,1,1,0,0,1,1,0,0,1,1,0,1,1,0,1,0,0,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0,1,1,0,0,1,1,1,1,0,0,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,1,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,1,0,1,1,1,1,1,1,0,0,1,0,1,1,0,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,0,0,0,1,1,0,1,0,1,1,1,1,0,1,1,1,0,1,0,0,1,0,1,1,1,1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,0,0,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,1,0,0,1,1,1,1,1,1,1,0,0,1,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,0,0,1,1,1,1,1,0,0,1,0,1,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,0,1,1,0,0,1,1,1,1,1,1],"dx":[1,1,1,0,0,0,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,1,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,0,0,0,0,1,0,1,0,1,0,0,1,1,0,1,1,1,0,0,0,1,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,1,1,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,0,0,0,1,0,0,1,1,1,1,0,0,0,1,0,0,1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1,0,1,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0,0,1,0,0,0,1,1,1,0,0,1,0,0,0,0,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,1,0,1,0,0,1,1,0,0,0,0,1,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,0,1,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,1,0,0,0,0,1,1,0,1,0,0,1,1,0,1,0,1,0,1,0,0,0,0,0,1,0,0,1,1,0,1,0,0,0,0,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,0,1,0,0,1,0,0,1,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,1,0,0,0,1,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,1,0,1,0,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,1,1,0,0,1,1,1,0,0,0,0,1,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,1,0,0,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,1,0,1,0,1,1,1,1,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,1,1,0,0],"xs":[21.8,5.4,6.5,-1,-1,-1,2.0,16.8,18.0,2.5,-1,-1,-1,-1,-1,10.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,5.0,2.8,3.3,-1,23.6,-1,-1,-1,11.7,10.4,-1,-1,-1,-1,-1,-1,-1,-1,17.4,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,6.4,-1,-1,-1,22.9,-1,-1,-1,-1,17.4,-1,-1,-1,-1,-1,22.0,-1,-1,-1,-1,-1,12.0,-1,-1,-1,5.0,-1,5.9,-1,-1,15.3,-1,-1,-1,-1,-1,-1,-1,-1,-1,16.4,-1,-1,-1,-1,-1,-1,-1,-1,-1,9.1,-1,-1,-1,-1,13.5,-1,-1,-1,-1,-1,7.1,-1,23.3,-1,-1,-1,-1,-1,3.9,10.9,-1,-1,-1,-1,-1,-1,-1,12.4,-1,-1,8.9,-1,-1,-1,-1,-1,-1,8.4,-1,-1,-1,5.8,-1,18.9,-1,-1,-1,-1,-1,-1,-1,-1,14.0,14.2,-1,-1,-1,8.8,8.5,-1,2.1,-1,-1,-1,5.5,-1,1.1,19.6,-1,-1,-1,-1,-1,-1,-1,-1,-1,13.7,-1,-1,-1,-1,-1,-1,17.8,-1,14.0,-1,-1,-1,-1,-1,-1,-1,-1,20.1,-1,-1,-1,6.8,-1,-1,-1,8.4,-1,-1,-1,-1,-1,3.3,-1,-1,8.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8.2,-1,-1,4.3,-1,4.5,6.2,-1,-1,-1,-1,-1,-1,-1,-1,16.0,-1,-1,-1,-1,-1,-1,-1,-1,15.4,-1,-1,-1,16.3,-1,-1,1.0,-1,-1,10.3,-1,-1,-1,-1,22.9,-1,21.6,-1,4.4,-1,-1,18.6,6.4,-1,15.8,12.6,3.4,-1,-1,-1,17.0,-1,17.4,-1,-1,-1,-1,-1,6.8,3.2,5.3,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1.6,-1,-1,-1,-1,-1,23.0,11.3,7.8,3.2,18.3,-1,-1,-1,-1,-1,6.8,-1,-1,-1,-1,8.8,-1,-1,-1,-1,-1,-1,22.0,-1,-1,-1,11.8,-1,-1,-1,-1,8.8,-1,-1,-1,-1,9.2,-1,-1,-1,-1,10.6,-1,23.2,-1,-1,-1,14.1,-1,-1,-1,23.0,-1,16.2,-1,-1,-1,16.3,-1,6.5,-1,14.3,-1,-1,7.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,11.5,15.9,-1,-1,-1,-1,-1,4.2,-1,18.9,-1,-1,-1,-1,3.6,5.7,-1,-1,-1,-1,-1,-1,-1,-1,-1,13.8,-1,9.9,-1,-1,-1,-1,5.7,8.8,-1,5.6,-1,-1,5.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,18.7,-1,-1,23.7,-1,-1,4.4,12.4,-1,-1,-1,-1,-1,-1,8.9,21.1,-1,-1,4.6,-1,-1,-1,-1,-1,-1,-1,-1,-1,11.1,-1,17.7,1.0,-1,-1,-1,-1,-1,-1,11.7,4.4,-1,-1,-1,2.0,23.9,5.8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,13.4,-1,-1,-1,-1,-1,16.6,-1,-1,-1,-1,11.9,-1,-1,18.1,-1,-1,-1,-1,-1,18.4,-1,2.5,-1,-1,-1,-1,-1,-1,8.0,-1,3.8,2.5,-1,-1,-1,-1,-1,-1,-1,-1,11.3,22.5,-1,21.6,-1,-1,-1,-1,14.2,-1,-1,-1,-1,-1,1.6,23.5,-1,-1,6.8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,9.4,-1,-1,-1,-1,-1,-1,-1,-1,3.0,16.5,9.0,13.3,21.5,-1,-1,3.2,-1,-1,-1,-1,-1,-1,22.6,7.9,12.0,-1,-1,-1,-1,-1,-1,-1,8.5,-1,-1,-1,-1,-1,-1,-1,-1,-1,8.2,-1,-1,-1,-1,-1,3.7,23.8,-1,-1,-1,-1,-1,-1,-1,-1,1.7,-1,-1,-1,-1,-1,-1,23.2,-1,-1,-1,-1,12.5,-1,-1,-1,-1,-1,-1,17.0,9.6,-1,-1,17.3,-1,1.9,-1,8.9,15.3,-1,-1,-1,-1,-1,-1,-1,-1,20.9,-1,-1,8.0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,10.1,4.5,-1,-1,-1,-1,-1,-1,-1,19.0,-1,8.9,-1,-1,16.3,9.6,-1,-1,-1,-1,6.1,-1,-1,17.1,9.4,9.5,16.8,-1,-1,-1,20.6,-1,-1,21.1,16.7,-1,-1,-1,-1,15.6,-1,-1,-1,-1,10.4,19.9,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,6.9,-1,-1,11.9,-1,-1,-1,-1,-1,-1,-1,5.0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14.7,-1,-1,-1,-1,-1,-1,-1,-1,20.1,6.3,-1,-1,8.1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,7.1,-1,-1,19.8,-1,12.0,-1,-1,-1,-1,-1,-1,11.5,-1,-1,-1,-1,14.8,-1,-1,-1,-1,-1,7.0,-1,-1,-1,-1,-1,16.3,6.8,20.4,8.9,-1,4.1,-1,-1,13.8,-1,-1,-1,3.7,-1,-1,18.9,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14.2,-1,-1,-1,-1,-1,-1,16.2,-1,-1,-1,21.5,-1,-1,-1,-1,4.5,-1,-1,-1,-1,-1,12.4,-1,-1,3.4,-1,9.0,-1,-1,-1,-1,-1,13.9,2.8,-1,-1,-1,-1,10.2,-1,-1,-1,18.5,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8.1,-1,4.8,-1,-1,-1,-1,-1,-1,-1,-1,-1,17.5,6.3,-1,-1,-1,1.1,-1,-1,-1,1.5,21.7,-1,-1,-1,-1,-1,-1,-1,11.6,23.6,-1,-1,-1,-1,-1,20.9,-1,19.1,-1,-1,1.4,-1,-1,-1,-1,23.3,-1,-1,4.6,-1,-1,-1,-1,-1,-1,-1,21.6,-1,-1,7.0,-1,-1,-1,10.8,-1,-1,8.3,-1,9.4,-1,-1,-1,4.6,-1,-1,-1,-1,6.4,-1,-1,-1,18.1,21.1,20.5,-1,-1,13.1,-1,-1,-1,-1,11.7,-1,-1,-1,-1,-1,3.7,3.7,-1,6.3,-1,-1,-1,-1,-1,-1,-1,8.2,-1,-1,-1,19.5,-1,-1,-1,-1,-1,14.2,-1,-1,-1,6.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,6.8,-1,-1,-1,-1,2.0,5.4,-1,2.2,-1,6.6,-1,-1,17.1,3.1,-1,-1,-1,-1,15.8,-1,-1,-1,23.1,8.5,-1,-1,10.4,-1,-1,-1,-1,-1,-1,-1,17.7,-1,-1,6.0,4.9,-1,-1,-1,-1,2.8,-1,-1,21.5,-1,5.4,-1,-1,-1,-1,-1,13.0,11.0,-1,-1,-1,-1,-1,-1,-1,-1,4.3,17.8,-1,-1,-1,13.8,-1,-1,-1,21.4,-1,-1,-1,12.7,-1,1.5,-1,-1,-1,16.2,-1,-1,-1,13.4,-1,-1,-1,-1,-1,-1,22.3,-1,13.8,-1,-1,-1,-1,-1,10.2,-1,-1,-1,2.9,-1,10.0,9.6,-1,-1,-1,7.8,-1,19.4,-1,8.8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1.9,-1,-1,19.5,-1,-1,-1,-1,-1,-1,7.8,-1,-1,-1,-1,6.0,5.0,12.9,-1,-1,-1,-1,-1,-1,-1,-1,3.4,11.7,6.5,22.1,-1,-1,-1,-1,12.7,19.1,-1,-1,4.5,-1,-1,-1,-1,-1,-1,-1,11.5,-1,-1,-1,-1,8.3,-1,-1,-1,-1,-1,-1,-1,-1,3.9,-1,-1,-1,-1,-1,-1,-1,21.0,-1,-1,-1,-1,-1,-1,13.5,-1,6.3,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,19.5,-1,-1,-1,-1,10.1,-1,-1,10.4,-1,-1,-1,-1,3.7,-1,-1,-1,-1,-1,18.4,23.3,-1,-1,12.1,-1,-1,13.4,-1,-1,12.1,10.9,-1,-1,-1,21.9,-1,-1,-1,-1,-1,-1,-1,1.0,13.1,-1,-1,-1,-1,6.8,2.1,1.4,-1,-1,-1,-1,2.0,6.4,-1,14.4,-1,-1,23.6,21.3,-1,14.5,-1,2.7,-1,20.4,-1,-1,-1,-1,-1,1.7,-1,-1,13.2,7.3,-1,23.9,-1,-1,-1,-1,5.7,-1,-1,-1,13.5,15.4,14.7,-1,-1,-1,5.9,11.0,13.5,-1,-1,10.6,-1,2.8,-1,13.8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,13.3,-1,-1,-1,-1,-1,-1,-1,-1,12.7,-1,-1,-1,-1,-1,10.3,-1,-1,-1,22.0,5.9,-1,-1,-1,-1,-1,-1,-1,-1,20.2,-1,4.4,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,3.0,-1,6.1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,15.9,-1,-1,12.2,-1,13.5,10.5,-1,18.0,-1,-1,8.2,-1,-1,18.1,23.1,-1,-1,-1,-1,-1,9.4,-1,12.3,-1,-1,-1,-1,-1,8.6,19.6,-1,14.1,18.7,-1,-1,22.1,-1,1.6,-1,-1,21.6,1.0,-1,18.1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12.0,-1,9.5,-1,3.0,7.0,-1,-1,-1,9.4,11.2,-1,-1,-1,-1,-1,22.4,12.5,-1,-1,-1,-1,-1,-1,-1,9.9,-1,-1,-1,-1,10.4,1.7,-1,-1,9.4,-1,-1,-1,19.0,-1,-1,-1,-1,-1,7.1,7.3,20.8,-1,5.0,-1,-1,-1,-1,-1,4.8,-1,14.7,-1,-1,4.1,-1,-1,-1,1.7,-1,2.6,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12.4,-1,-1,3.2,15.0,13.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,20.9,-1,-1,7.6,-1,-1,-1,-1,-1,12.3,-1,-1,9.9,-1,-1,-1,-1,9.1,-1,7.5,4.4,-1,-1,-1,-1,-1,-1,13.2,-1,-1,-1,-1,-1,-1,3.6,2.5,-1,-1,-1,-1,7.9,3.0,-1,-1,10.6,13.5,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,21.6,23.2,-1,-1,-1,-1,9.1,-1,-1,-1,-1,-1,-1,-1,-1,-1,2.7,-1,-1,-1,1.7,3.6,-1,12.4,-1,-1,-1,10.2,5.4,-1,-1,-1,-1,-1,3.9,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,6.3,9.3,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,18.9,-1,-1,6.8,-1,-1,-1,-1,-1,21.1,-1,-1,-1,2.2,18.1,8.5,6.2,-1,12.8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,10.6,10.3,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1.6,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,20.0,-1,-1,-1,-1,-1,-1,-1,11.2,-1,2.7,22.9,5.3,-1,-1,6.8,20.1,18.2,-1,-1,-1,-1,3.2,-1,4.6,-1,-1,5.0,-1,-1,-1,-1,20.1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,15.2,22.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,19.7,13.9,-1,-1,11.7,-1,-1,-1,-1,-1,-1,-1,14.8,-1,10.0,-1,14.7,-1,-1,-1,-1,18.9,-1,-1,-1,20.1,-1,10.2,-1,-1,2.4,-1,8.2,-1,-1,-1,-1,-1,-1,-1,-1,-1,8.6,-1,-1,-1,-1,-1,-1,-1,-1,18.0,-1,-1,-1,8.4,-1,-1,-1,-1,22.3,-1,-1,-1,10.7,-1,4.0,-1,7.3,16.9,4.5,13.4,-1,-1,14.5,-1,-1,-1,-1,8.5,20.8,-1,-1,-1,-1,-1,-1,22.3,-1,-1,-1,-1,-1,9.6,7.6,-1,-1,22.7,-1,-1,20.3,-1,-1,-1,-1,-1,-1,7.8,-1,-1,-1,-1,-1,16.5,-1,-1,-1,18.9,14.0,23.6,-1,-1],"yr":[2015,2022,2013,2018,2013,2019,2020,2014,2018,2019,2022,2012,2018,2022,2013,2016,2015,2015,2015,2019,2022,2017,2020,2013,2013,2021,2021,2016,2023,2014,2013,2018,2012,2014,2022,2013,2021,2014,2019,2014,2014,2013,2018,2022,2014,2012,2022,2012,2012,2019,2023,2021,2014,2016,2023,2012,2017,2013,2021,2023,2021,2012,2014,2017,2020,2017,2016,2012,2017,2016,2020,2014,2013,2016,2023,2020,2021,2015,2020,2012,2016,2013,2018,2014,2022,2021,2012,2014,2016,2018,2022,2020,2022,2020,2016,2013,2019,2020,2014,2023,2016,2018,2013,2016,2021,2015,2021,2022,2017,2012,2018,2018,2016,2017,2016,2014,2013,2014,2018,2014,2020,2022,2022,2020,2012,2019,2022,2014,2016,2021,2013,2012,2015,2019,2020,2017,2020,2020,2013,2020,2014,2021,2021,2014,2017,2021,2013,2020,2018,2019,2017,2021,2018,2017,2020,2016,2019,2014,2013,2013,2021,2016,2022,2013,2012,2012,2015,2013,2014,2012,2021,2019,2015,2023,2021,2014,2016,2012,2020,2019,2021,2016,2016,2017,2021,2023,2017,2017,2016,2012,2012,2015,2020,2018,2015,2023,2012,2012,2022,2023,2023,2022,2013,2012,2023,2013,2017,2021,2015,2016,2019,2015,2023,2021,2019,2021,2018,2016,2014,2014,2015,2013,2012,2018,2012,2017,2018,2022,2017,2022,2019,2019,2022,2014,2015,2022,2013,2016,2023,2018,2014,2015,2023,2014,2020,2023,2017,2017,2020,2013,2020,2019,2018,2017,2023,2020,2013,2020,2020,2022,2012,2016,2020,2019,2018,2014,2013,2016,2020,2019,2022,2022,2018,2014,2015,2023,2018,2017,2015,2020,2022,2020,2020,2015,2018,2023,2012,2018,2019,2017,2014,2014,2019,2014,2023,2020,2019,2016,2012,2014,2022,2022,2014,2023,2020,2019,2018,2020,2012,2015,2017,2020,2019,2013,2020,2012,2017,2015,2018,2019,2021,2023,2012,2019,2017,2023,2013,2023,2016,2022,2022,2015,2014,2021,2015,2018,2015,2014,2017,2012,2020,2014,2019,2017,2023,2020,2020,2022,2022,2020,2014,2012,2013,2016,2017,2012,2016,2015,2019,2022,2020,2019,2020,2020,2014,2019,2012,2021,2017,2017,2021,2013,2019,2016,2015,2016,2014,2016,2017,2019,2015,2022,2018,2020,2013,2020,2013,2014,2022,2013,2014,2022,2013,2020,2022,2017,2023,2022,2019,2023,2018,2021,2022,2021,2017,2017,2023,2021,2012,2012,2013,2016,2017,2014,2021,2021,2015,2015,2015,2012,2020,2016,2022,2014,2023,2021,2019,2020,2015,2018,2020,2013,2016,2023,2017,2019,2014,2015,2016,2022,2016,2018,2022,2013,2012,2016,2019,2018,2014,2020,2016,2013,2013,2021,2015,2014,2022,2013,2021,2023,2022,2020,2022,2020,2018,2014,2015,2017,2017,2018,2020,2017,2023,2013,2012,2018,2022,2022,2023,2012,2014,2019,2021,2018,2017,2016,2020,2015,2015,2019,2018,2012,2019,2018,2020,2013,2015,2022,2023,2015,2019,2019,2020,2022,2014,2014,2022,2018,2017,2012,2017,2020,2014,2019,2015,2019,2015,2020,2016,2019,2012,2021,2015,2015,2014,2014,2012,2019,2012,2021,2019,2022,2017,2021,2012,2018,2021,2016,2017,2012,2016,2022,2014,2019,2023,2013,2014,2013,2022,2015,2013,2022,2014,2017,2020,2013,2018,2017,2019,2019,2021,2012,2021,2022,2020,2016,2022,2019,2022,2014,2018,2021,2023,2019,2023,2019,2012,2021,2018,2021,2020,2017,2015,2021,2023,2015,2015,2019,2020,2014,2022,2013,2015,2019,2017,2021,2016,2014,2012,2021,2019,2021,2013,2012,2015,2022,2013,2021,2012,2021,2012,2019,2019,2015,2021,2013,2022,2013,2016,2017,2013,2015,2018,2014,2013,2015,2017,2014,2018,2015,2012,2016,2018,2022,2012,2021,2018,2019,2018,2013,2014,2020,2023,2023,2021,2016,2014,2018,2021,2018,2022,2022,2012,2019,2012,2021,2021,2018,2019,2014,2017,2018,2022,2017,2018,2016,2020,2020,2021,2015,2012,2018,2018,2023,2012,2016,2013,2022,2021,2021,2016,2014,2014,2023,2016,2016,2019,2013,2021,2016,2020,2016,2013,2012,2016,2021,2018,2018,2020,2020,2018,2020,2013,2021,2017,2018,2014,2014,2023,2016,2013,2014,2021,2022,2013,2022,2020,2017,2022,2018,2016,2023,2012,2017,2019,2020,2012,2021,2015,2012,2015,2013,2020,2015,2021,2017,2012,2020,2023,2015,2013,2013,2021,2019,2012,2013,2013,2021,2012,2017,2014,2019,2020,2014,2014,2017,2020,2023,2013,2019,2014,2020,2017,2013,2022,2019,2023,2019,2022,2022,2019,2015,2013,2013,2014,2022,2016,2023,2015,2013,2020,2022,2023,2014,2013,2019,2021,2020,2012,2016,2021,2021,2021,2022,2016,2017,2012,2019,2014,2018,2023,2017,2016,2017,2022,2017,2013,2013,2014,2020,2022,2022,2018,2012,2017,2020,2020,2023,2014,2016,2013,2023,2020,2012,2019,2017,2019,2014,2018,2016,2016,2015,2012,2012,2020,2012,2015,2013,2022,2020,2016,2014,2018,2020,2021,2016,2021,2018,2014,2014,2012,2023,2016,2020,2020,2018,2017,2015,2019,2023,2015,2019,2015,2014,2020,2018,2012,2015,2015,2023,2016,2018,2020,2022,2016,2022,2013,2015,2017,2015,2012,2017,2014,2021,2012,2012,2019,2021,2022,2023,2021,2013,2017,2017,2017,2017,2019,2018,2021,2017,2016,2015,2015,2021,2015,2020,2013,2013,2022,2016,2017,2012,2020,2013,2021,2018,2017,2014,2021,2016,2023,2016,2019,2021,2012,2018,2015,2013,2023,2014,2012,2012,2014,2017,2018,2016,2012,2018,2021,2014,2018,2016,2022,2012,2018,2013,2019,2017,2014,2015,2016,2013,2016,2016,2014,2023,2021,2023,2015,2016,2015,2016,2021,2021,2021,2021,2022,2013,2021,2021,2018,2018,2017,2013,2016,2022,2021,2015,2016,2023,2013,2017,2018,2017,2022,2012,2022,2019,2014,2013,2015,2014,2016,2018,2015,2023,2017,2019,2012,2019,2016,2019,2012,2019,2014,2023,2012,2020,2020,2017,2012,2012,2013,2016,2019,2021,2019,2013,2023,2018,2023,2020,2013,2019,2014,2020,2013,2021,2016,2016,2013,2017,2019,2023,2022,2020,2020,2021,2022,2014,2015,2022,2017,2016,2023,2013,2019,2016,2016,2020,2014,2017,2013,2015,2012,2015,2017,2018,2013,2022,2021,2018,2012,2015,2019,2022,2016,2015,2022,2014,2015,2012,2017,2018,2020,2014,2019,2013,2013,2020,2014,2020,2017,2020,2022,2023,2013,2020,2018,2013,2012,2019,2012,2012,2012,2013,2014,2021,2019,2023,2023,2021,2021,2016,2021,2022,2016,2019,2017,2020,2017,2023,2015,2017,2017,2012,2019,2018,2021,2016,2012,2012,2014,2019,2016,2016,2016,2017,2017,2023,2015,2021,2015,2014,2015,2020,2020,2018,2023,2018,2021,2017,2014,2018,2017,2012,2016,2022,2022,2013,2018,2015,2017,2015,2022,2022,2020,2012,2021,2013,2018,2018,2016,2014,2021,2023,2021,2016,2022,2017,2017,2021,2013,2013,2019,2018,2016,2022,2013,2017,2021,2019,2020,2016,2016,2020,2019,2023,2022,2021,2020,2016,2014,2017,2015,2021,2012,2023,2022,2017,2013,2014,2018,2019,2013,2015,2019,2016,2019,2014,2016,2016,2021,2013,2021,2014,2012,2023,2014,2021,2022,2016,2015,2020,2020,2016,2016,2018,2017,2022,2016,2017,2022,2013,2015,2019,2012,2016,2016,2023,2014,2012,2017,2022,2013,2022,2016,2021,2018,2013,2017,2015,2020,2017,2013,2019,2020,2016,2020,2014,2014,2014,2017,2022,2016,2015,2016,2023,2016,2022,2023,2022,2012,2021,2019,2014,2022,2013,2012,2021,2012,2014,2021,2023,2018,2018,2018,2013,2022,2016,2017,2013,2022,2012,2016,2021,2017,2020,2015,2019,2023,2022,2015,2020,2014,2021,2022,2012,2017,2023,2014,2013,2013,2023,2018,2023,2016,2018,2017,2019,2016,2016,2013,2016,2017,2017,2013,2013,2012,2016,2016,2021,2019,2017,2018,2013,2022,2020,2020,2021,2014,2014,2015,2021,2015,2017,2022,2012,2023,2020,2012,2019,2018,2021,2021,2021,2012,2017,2019,2023,2016,2022,2020,2017,2022,2023,2018,2023,2021,2014,2013,2022,2015,2019,2018,2021,2020,2014,2022,2020,2023,2014,2017,2012,2017,2015,2019,2018,2023,2018,2013,2021,2023,2019,2018,2013,2015,2017,2016,2021,2020,2023,2022,2012,2016,2021,2021,2019,2020,2016,2020,2019,2014,2020,2014,2017,2018,2021,2014,2013,2016,2021,2017,2017,2020,2020,2017,2019,2021,2022,2020,2015,2021,2013,2012,2017,2019,2018,2015,2023,2020,2014,2018,2021,2013,2020,2015,2021,2015,2016,2023,2021,2014,2014,2021,2022,2021,2013,2020,2016,2012,2020,2020,2023,2018,2018,2012,2021,2022,2016,2020,2023,2020,2020,2022,2016,2012,2013,2013,2023,2020,2020,2022,2022,2017,2019,2018,2017,2019,2016,2016,2018,2020,2020,2021,2015,2020,2017,2020,2012,2015,2021,2021,2015,2012,2021,2022,2012,2018,2017,2014,2012,2013,2018,2019,2022,2015,2014,2023,2023,2018,2018,2018,2018,2018,2016,2016,2020,2022,2023,2017,2020,2023,2018,2023,2019,2023,2012,2018,2014,2022,2012,2018,2015,2016,2022,2014,2012,2020,2017,2017,2018,2016,2015,2019,2019,2022,2019,2019,2013,2021,2021,2018,2015,2014,2017,2018,2018,2020,2015,2019,2015,2021,2013,2019,2017,2015,2018,2022,2014,2020,2017,2013,2020,2022,2018,2016,2019,2022,2018,2013,2016,2017,2013,2017,2020,2020,2020,2015,2022,2023,2022,2012,2022,2019,2019,2013,2016,2023,2018,2023,2018,2020,2021,2015,2018,2022,2020,2018,2017,2015,2016,2018,2017,2019,2012,2012,2014,2012,2016,2023,2022,2020,2020,2020,2020,2019,2012,2015,2014,2012,2018,2013,2022,2013,2019,2015,2020,2015,2020,2015,2012,2018,2018,2012,2022,2015,2020,2014,2013,2015,2021,2019,2015,2021,2017,2013,2020,2013,2017,2019,2013,2012,2023,2015,2023,2013,2013,2020,2019,2019,2018,2022,2023,2016,2017,2016,2022,2012,2013,2015,2022,2019,2014,2022,2019,2013,2021,2017,2023,2023,2014,2014,2016,2021,2015,2018,2012,2017,2022,2012,2021,2018,2012,2021,2021,2020,2015,2015,2022,2016,2016,2013,2016,2014,2016,2015,2013,2017,2018,2012,2013,2021,2017,2016,2017,2023,2019,2018,2019,2013,2014,2023,2017,2018,2012,2012,2022,2019,2015,2022,2017,2015,2018,2018,2020,2023,2023,2022,2022,2019,2012,2013,2014,2023,2013,2023,2014,2022,2019,2015,2017,2018,2019,2020,2015,2017,2021,2016,2016,2012,2020,2022,2015,2021,2018,2013,2018,2012,2021,2023,2021,2013,2021,2016,2023,2020,2019,2016,2015,2014,2019,2017,2018,2021,2020,2017,2021,2020,2014,2012,2018,2020,2014,2022,2022,2020,2012,2018,2021,2022,2017,2012,2018,2021,2017,2022,2014,2020,2022,2016,2015,2019,2021,2018,2012,2019,2015,2020,2023,2023,2018,2022,2015,2023,2013,2020,2013,2023,2018,2019,2015,2020,2015,2018,2015,2015,2013,2021,2019,2018,2013,2015,2017,2014,2017,2014,2022,2020,2017,2022,2020,2023,2021,2015,2022,2016,2023,2018,2015,2015,2022,2015,2012,2019,2018,2020,2013,2022,2020,2020,2019,2016,2021,2017,2019,2017,2018,2021,2016,2019,2023,2023,2012,2018,2022,2017,2019,2015,2017,2023,2013,2012,2019,2012,2017,2019,2023,2018,2014,2017,2023,2017,2015,2014,2015,2017,2012,2014,2018,2018,2017,2019,2018,2018,2012,2018,2023,2019,2016,2016,2023,2014,2023,2017,2019,2020,2022,2012,2023,2019,2020,2017,2023,2013,2015,2021,2020,2012,2014,2017,2018,2022,2021,2019,2018,2017,2013,2012,2015,2014,2016,2017,2019,2018,2017,2022,2020,2023,2017,2023,2018,2019,2017,2014,2019,2012,2016,2017,2014,2018,2012,2019,2021,2012,2022,2016,2020,2018,2017],"t":[114.8,26.7,18.2,0.6,11.0,62.5,17.9,122.1,82.8,60.3,5.5,12.5,72.0,9.2,141.3,98.2,9.6,108.7,116.1,66.2,10.9,50.8,3.2,8.7,0.7,33.5,40.9,106.9,13.2,57.6,81.4,77.5,9.6,101.4,3.5,32.3,31.5,130.2,15.7,37.3,129.6,21.3,41.3,29.2,123.5,25.3,30.0,154.7,85.3,70.7,16.0,42.2,121.3,7.1,14.3,149.6,90.1,78.3,46.9,16.3,38.5,0.4,120.1,91.3,54.8,30.6,27.5,9.6,9.8,107.3,56.7,128.1,34.0,98.5,23.0,22.7,41.1,42.2,54.2,145.6,101.6,138.7,5.8,122.3,2.8,45.4,151.8,124.8,102.7,40.8,15.7,52.4,26.2,34.5,44.7,141.7,61.4,56.7,124.0,22.5,15.7,13.3,17.9,58.1,4.4,37.6,47.3,31.3,85.3,43.9,59.9,72.7,28.3,74.0,29.5,121.7,8.5,24.6,80.7,124.1,40.8,32.6,17.6,59.7,155.0,64.4,35.0,122.9,99.2,11.4,143.4,5.9,2.5,18.3,58.3,16.4,34.3,54.5,10.5,52.5,123.6,25.9,42.5,65.2,84.2,3.7,135.8,53.6,82.7,44.9,81.0,46.5,83.4,68.8,56.3,1.7,20.9,116.1,4.6,18.3,18.2,98.8,29.0,81.9,151.5,143.4,112.7,71.9,126.6,10.5,44.2,71.9,5.0,18.4,39.8,7.6,8.2,3.0,10.0,4.8,27.5,16.8,103.6,84.4,43.3,23.5,87.3,89.7,103.8,75.2,9.7,111.7,55.1,80.4,42.8,18.5,152.8,6.0,33.4,22.4,19.1,24.2,133.1,145.8,13.0,11.8,38.8,42.3,16.7,105.9,65.0,2.4,13.7,46.8,61.8,4.5,80.5,69.0,123.5,130.4,111.3,35.2,12.6,76.1,69.0,94.1,36.0,4.4,84.4,24.1,70.6,25.7,25.6,128.4,23.7,24.5,31.1,57.5,22.9,55.8,120.2,3.0,14.4,0.2,1.3,17.7,48.7,52.6,54.5,138.3,40.5,65.9,64.7,9.1,21.5,53.6,133.7,18.3,3.2,32.5,122.7,99.7,31.9,23.7,60.1,19.1,132.8,10.8,0.4,5.1,24.3,1.5,78.4,43.6,113.2,15.0,77.1,84.9,39.2,49.8,30.2,59.9,58.8,93.8,14.2,18.8,145.5,74.9,70.8,93.4,38.7,3.1,61.9,130.9,12.6,55.6,57.9,103.5,147.7,130.1,30.9,20.9,27.2,23.5,35.4,63.9,81.1,48.6,30.1,32.7,89.9,7.4,34.6,6.2,58.2,131.3,85.0,46.1,25.4,62.9,45.2,12.8,23.9,69.0,85.0,23.0,14.9,15.4,97.5,24.6,0.4,110.3,129.5,23.5,2.2,81.6,110.7,28.6,94.0,4.8,59.0,122.8,67.2,1.6,19.2,49.5,59.6,27.7,27.8,17.6,104.2,154.2,43.9,8.0,17.3,146.3,16.3,5.9,5.6,27.1,20.5,61.0,50.8,46.7,125.2,21.5,71.2,1.3,89.9,84.7,17.7,124.4,11.6,4.7,13.3,40.3,132.0,98.3,12.4,43.3,98.9,29.0,82.3,4.6,71.9,45.0,10.3,57.4,14.8,19.3,123.7,18.9,143.5,58.9,3.1,93.3,15.1,34.5,71.2,12.5,3.9,40.1,29.0,47.1,94.5,26.7,15.4,38.8,149.2,39.0,37.9,47.5,92.9,16.2,21.5,37.5,119.1,119.4,119.2,153.6,56.9,96.1,1.3,131.3,16.7,5.0,31.8,37.3,23.0,32.8,4.2,6.5,9.4,21.8,41.2,71.8,80.9,100.3,3.6,12.2,38.4,83.1,24.6,135.0,63.0,99.4,35.4,36.7,73.7,9.0,8.3,139.3,2.7,6.8,97.1,126.5,35.7,135.3,38.7,14.2,30.9,19.5,33.6,25.9,1.5,120.5,117.9,57.6,94.9,76.5,50.5,2.4,13.9,142.3,146.4,7.6,25.0,8.4,14.1,145.8,128.6,66.5,36.2,13.5,21.9,33.9,10.1,5.9,115.9,29.7,26.2,11.8,65.4,72.8,36.0,79.8,94.5,31.5,20.7,19.6,61.6,67.9,52.0,27.1,9.1,7.6,29.4,78.1,95.2,35.7,94.6,7.4,131.4,63.9,119.0,2.9,17.8,53.4,38.0,70.7,144.0,3.9,118.0,110.5,61.8,3.9,155.1,10.0,147.4,37.7,18.4,24.2,1.1,15.4,30.2,74.6,39.1,65.3,17.7,145.2,96.8,7.7,131.7,69.0,19.0,0.6,8.7,51.9,35.9,29.7,141.2,30.7,127.4,83.6,57.7,134.7,65.9,35.2,70.5,62.1,36.7,3.2,9.0,16.6,33.3,48.8,30.4,23.8,27.5,129.8,29.1,43.7,15.1,32.0,14.5,67.2,53.8,40.3,31.4,37.4,48.9,84.3,33.9,2.3,17.5,118.0,69.8,61.5,53.1,129.7,20.2,64.9,58.0,48.8,11.1,39.5,68.3,30.4,155.0,38.6,67.4,39.0,18.8,79.5,114.7,29.2,47.7,40.7,145.1,6.4,150.7,41.7,69.5,116.7,7.2,5.2,10.6,142.9,21.7,66.9,76.1,30.9,73.8,41.2,10.6,115.9,27.8,124.5,9.5,112.4,76.3,11.3,77.6,32.4,5.0,13.5,44.7,62.1,67.4,139.0,124.6,59.3,21.6,21.5,38.9,97.7,125.0,11.8,39.2,10.4,7.8,35.2,46.4,67.4,155.4,43.9,7.6,54.9,65.2,128.3,89.1,2.7,31.6,9.5,29.4,16.9,16.3,52.8,6.2,0.1,43.2,30.4,1.0,13.6,3.6,25.9,136.6,31.9,39.1,44.1,99.7,122.8,124.6,18.1,99.0,6.1,0.2,40.0,44.1,103.9,40.8,76.3,53.1,28.2,106.0,15.0,78.2,74.2,7.1,31.6,83.6,58.3,143.7,42.8,22.7,76.4,87.9,28.4,19.1,98.9,3.1,122.8,45.4,7.7,24.4,34.1,55.2,90.3,30.5,83.9,100.4,19.7,10.7,87.2,67.3,58.7,155.5,36.4,11.4,5.0,27.2,134.6,50.8,62.8,42.4,54.9,3.3,50.9,22.0,28.6,28.1,39.0,42.7,62.0,35.0,28.2,108.8,40.0,8.0,48.5,64.0,16.0,51.6,123.1,16.5,94.2,58.1,18.1,63.8,6.2,60.9,57.3,88.8,13.9,27.2,63.4,20.8,4.1,27.6,24.4,23.8,3.9,137.2,138.2,66.3,23.7,99.2,14.5,114.0,62.8,54.1,28.8,17.3,7.3,12.9,37.6,42.1,42.9,148.3,0.9,11.8,44.6,39.5,2.3,105.2,85.5,150.4,68.5,126.3,79.0,11.3,36.5,104.2,85.1,31.4,66.6,55.3,5.9,18.9,55.3,30.0,35.0,15.4,147.5,8.9,19.8,3.9,5.4,125.0,35.0,133.0,17.3,51.6,55.7,53.6,94.4,11.8,130.1,17.6,57.5,16.1,118.6,149.8,155.0,54.7,152.7,34.3,74.9,24.2,52.6,98.2,33.6,72.3,50.1,28.2,102.7,43.8,78.2,124.1,123.4,131.4,18.8,6.6,51.7,9.6,22.2,91.8,10.7,29.9,22.1,24.9,35.0,119.0,45.9,56.0,10.7,2.7,6.1,33.7,16.0,104.1,61.9,49.3,27.9,30.3,28.3,6.1,108.6,87.8,112.6,45.3,76.5,33.9,43.4,54.7,59.1,65.0,24.9,29.8,14.6,36.3,22.5,17.1,7.4,90.0,87.6,68.9,45.7,40.7,92.9,106.5,9.3,108.0,22.4,109.9,39.2,133.1,134.3,27.9,100.8,89.8,147.4,6.4,41.7,38.3,54.9,87.5,126.4,39.4,15.3,22.6,37.2,69.2,2.8,2.0,32.4,114.4,27.5,21.5,128.0,47.3,25.2,95.0,12.4,79.6,0.3,0.2,28.9,40.4,125.7,2.5,104.3,29.5,2.2,22.9,17.3,20.4,7.8,127.8,118.9,99.4,141.3,97.8,100.5,86.6,21.6,4.8,11.1,32.9,79.4,53.2,98.9,43.9,46.8,46.1,24.1,30.5,3.9,38.8,40.3,77.3,62.1,27.2,138.2,2.2,33.7,36.6,24.6,105.1,21.9,5.7,93.5,74.3,90.4,21.3,84.6,32.7,66.3,130.8,18.5,98.8,16.4,105.1,83.7,119.4,21.5,88.9,68.0,100.6,55.1,103.5,51.2,59.0,60.9,104.0,4.6,25.5,56.8,11.6,66.7,131.7,71.0,7.2,97.0,63.8,9.5,67.4,0.6,19.7,25.5,4.4,57.3,110.8,60.1,24.8,54.8,4.1,39.1,28.1,99.5,52.2,88.2,59.6,20.5,28.1,54.6,5.8,46.3,35.1,123.8,27.4,33.1,85.8,23.5,6.0,29.2,62.8,106.7,103.5,59.4,26.2,7.9,1.4,110.1,1.8,114.3,75.3,8.4,10.1,28.1,38.2,79.6,13.1,29.0,41.4,17.5,106.5,111.2,27.2,0.9,119.9,9.6,8.4,19.8,54.2,120.3,27.6,139.1,17.3,15.1,121.5,57.7,84.7,6.2,26.5,21.3,8.9,17.2,77.7,139.2,26.5,63.0,151.9,152.2,145.2,140.6,123.5,45.2,12.2,21.2,18.5,39.6,46.6,103.6,15.9,24.6,5.4,71.2,94.5,51.3,38.1,14.3,119.7,84.5,87.7,94.0,40.8,80.8,39.7,9.0,155.8,149.4,32.3,7.5,13.0,56.9,13.8,85.7,71.1,15.0,12.2,29.5,106.1,95.0,114.3,53.5,48.1,8.9,20.1,80.5,47.0,84.7,94.9,79.2,35.0,153.7,7.3,28.8,32.6,99.7,76.1,28.1,93.1,13.4,31.6,33.7,52.8,134.4,41.9,138.6,78.0,36.3,103.8,125.8,41.3,21.8,41.3,9.1,31.1,92.6,88.8,15.0,67.2,102.8,71.5,31.1,104.0,26.7,50.0,94.1,43.4,49.9,58.4,107.1,30.1,56.5,68.4,14.6,32.3,25.2,56.1,12.6,127.1,91.6,23.3,37.7,15.5,18.5,24.3,85.2,133.5,16.3,27.1,61.3,135.6,114.5,57.8,87.4,66.4,52.1,98.4,102.2,38.8,142.1,40.4,79.0,25.6,18.5,131.1,42.1,35.6,82.6,110.2,57.6,20.4,102.4,10.8,44.8,92.1,33.8,22.7,5.6,26.4,105.0,47.0,64.1,9.6,106.9,106.8,16.8,83.9,115.7,90.6,27.9,133.0,29.6,89.5,31.6,41.4,132.7,39.6,115.7,1.7,85.8,35.0,70.6,57.1,100.5,49.7,120.6,19.8,120.2,95.0,12.4,100.5,113.6,28.9,18.9,106.4,26.5,17.0,24.4,24.2,37.6,68.9,123.7,27.0,63.5,144.7,2.7,151.0,16.7,24.2,20.3,0.6,28.2,16.8,81.8,24.5,105.2,45.2,136.3,28.2,41.8,1.0,6.0,18.5,57.2,16.9,63.4,21.4,28.5,111.6,53.1,130.8,44.3,20.4,15.3,89.7,17.0,128.1,60.5,72.8,15.4,70.5,12.0,24.6,74.9,90.4,25.3,100.7,32.1,44.4,79.1,10.4,90.8,60.6,8.0,150.5,97.5,12.1,39.1,17.3,17.3,81.5,18.1,29.5,59.9,55.4,47.7,113.5,107.2,81.7,41.5,119.4,69.6,14.1,6.0,21.3,47.9,58.1,46.7,83.8,44.4,22.6,27.5,6.8,31.6,60.2,3.1,98.6,8.8,31.4,57.4,31.0,18.5,20.0,16.0,46.6,14.5,31.3,30.3,8.8,23.7,45.6,20.4,50.6,120.3,29.9,57.8,10.9,121.3,32.8,148.9,44.3,119.3,9.5,78.7,8.0,19.8,59.3,29.4,23.9,62.5,56.5,125.9,6.4,84.9,69.5,41.4,47.1,20.4,26.7,144.9,96.5,39.6,38.7,63.8,54.8,105.6,59.7,68.5,59.0,35.2,21.3,93.6,74.4,13.4,48.6,137.6,1.3,41.3,36.5,95.9,52.9,49.6,12.3,64.0,11.0,9.7,14.7,27.3,40.0,70.8,147.4,87.6,17.0,14.4,103.6,21.6,55.8,130.0,77.5,38.5,132.7,59.5,114.6,34.4,109.9,104.8,19.4,40.7,56.2,56.6,43.8,27.7,36.1,136.9,55.4,105.5,111.1,5.2,53.9,22.7,72.7,28.9,25.9,38.8,0.7,96.4,53.5,21.2,21.3,57.9,25.5,103.1,153.4,139.3,141.4,16.2,20.2,55.9,30.8,28.6,90.4,23.3,74.9,73.8,6.1,106.8,57.7,8.9,49.9,53.4,46.1,3.2,8.2,90.0,36.4,144.2,61.6,43.1,45.6,2.6,3.5,2.6,33.3,147.4,71.7,91.1,52.5,21.4,132.4,46.8,61.1,31.4,118.2,120.5,19.5,23.4,6.1,74.9,66.3,81.3,10.8,105.7,2.4,51.6,24.5,20.4,84.4,51.1,14.3,29.3,0.1,62.7,17.3,28.0,8.3,27.4,35.5,147.2,4.8,79.5,11.3,28.1,17.1,15.8,53.9,90.8,93.8,66.1,95.1,66.5,66.2,47.7,26.8,14.9,19.9,135.2,38.2,47.4,0.2,49.3,123.1,16.5,0.2,73.3,28.5,113.6,47.1,115.0,46.2,134.3,6.0,10.3,55.8,80.0,27.8,124.6,54.6,85.1,135.1,24.5,30.2,81.6,105.8,61.0,30.7,56.7,141.1,103.9,91.8,13.6,84.9,40.9,14.2,51.4,118.3,31.4,12.7,24.3,153.7,0.2,63.9,12.5,139.3,19.4,12.6,21.3,12.7,80.1,50.1,8.8,109.8,57.5,24.2,46.8,46.7,3.4,114.8,96.1,82.3,5.3,69.6,20.3,4.6,77.0,58.5,106.1,19.2,28.1,1.4,53.7,12.0,51.5,70.5,47.1,18.9,42.9,146.9,72.0,6.3,25.4,4.7,71.5,45.9,49.0,19.1,48.8,116.1,155.4,14.4,77.4,3.0,27.8,108.1,51.6,58.9,141.7,11.1,39.3,5.0,110.2,38.0,9.1,1.6,38.9,29.3,41.7,19.2,124.4,119.4,7.0,111.7,22.5,14.5,43.4,48.3,8.0,53.0,74.6,27.8,13.6,107.2,38.9,85.3,28.7,5.8,11.2,2.9,13.4,35.8,121.6,16.1,64.7,136.7,36.9,6.9,18.0,12.1,101.0,126.5,58.4,19.1,112.6,15.1,0.1,41.5,33.3,17.9,41.7,77.4,147.3,43.8,39.6,54.5,98.6,109.9,24.6,107.2,82.5,141.9,106.8,126.1,95.5,42.4,27.5,23.5,78.1,77.2,66.8,42.8,90.4,32.5,6.1,23.2,60.5,73.1,3.1,12.9,12.3,22.9,49.4,42.4,14.7,146.4,7.8,67.5,36.0,30.9,94.5,0.5,74.9,26.9,59.0,3.1,15.7,29.8,20.7,12.9,21.3,2.1,18.9,16.0,48.3,21.3,21.8,34.9,4.4,109.2,92.5,82.8,63.7,17.8,112.0,69.5,47.3,98.7,26.6,144.0,4.6,25.6,112.3,37.2,27.8,5.7,0.3,146.0,43.8,16.0,47.6,106.2,47.9,104.9,12.2,53.2,67.4,42.0,87.0,97.5,71.4,29.9,79.9,43.1,54.5,87.7,42.7,54.6,18.8,104.7,0.9,58.0,129.3,35.8,16.4,11.4,145.9,79.6,42.2,35.1,20.1,49.4,79.2,18.5,91.5,26.0,131.8,45.7,26.8,31.5,109.0,14.3,42.0,80.6,74.2,3.3,117.7,14.5,15.8,18.3,72.4,24.7,119.7,14.0,105.9,10.9,4.7,12.2,7.9,60.4,11.1,56.7,117.1,33.3,109.9,62.5,0.3,36.8,70.9,6.0,83.7,12.2,3.7,77.1,93.7,40.3,20.9,52.8,90.7,31.7,56.0,15.0,21.1,3.8,35.5,30.9,21.1,73.0,110.6,116.2,12.5,119.5,150.4,68.7,49.6,23.9,122.2,19.6,4.2,44.9,69.7,78.7,14.5,85.7,31.2,94.0,80.5,38.9,98.1,2.4,21.2,17.9,155.8,79.6,33.7,85.9,61.8,114.0,10.0,20.2,141.1,118.8,9.4,75.4,11.5,38.8,21.4,82.0,121.3,47.9,16.8,17.6,1.3,19.4,61.8,64.7,2.3,18.1,72.3,82.5,67.0,0.5,77.5,68.2,41.5,79.0,5.5,52.5,4.3,97.1,12.8,122.2,20.6,94.3,21.3,48.9,31.1,93.3,19.6,6.5,52.2,93.9,12.7,25.7,113.1,47.7,58.5,150.7,22.1,33.7,3.0,28.6,7.9,70.6,80.0,90.4,136.9,6.0,119.4,37.0,101.0,19.4,69.8,73.9,90.5,34.2,59.2,23.4,86.2,20.5,77.3,31.9,86.4,58.1,61.5,15.7,96.7,6.2,75.7,74.2,154.9,60.4,14.6,76.4,19.2,26.1,43.7,82.9,88.6],"c":[0,0,2,1,1,0,1,0,0,0,1,1,0,1,0,1,1,0,0,0,2,2,1,1,2,1,1,0,0,2,2,0,1,1,1,2,1,0,0,2,0,1,1,0,0,1,0,0,2,0,0,0,0,2,0,0,0,2,0,0,1,1,0,0,0,1,1,1,1,0,0,0,2,0,0,2,0,1,1,0,0,0,1,0,1,0,0,0,0,2,2,0,0,1,2,0,0,0,2,0,1,1,1,1,1,1,0,0,0,1,2,0,2,1,1,0,1,1,0,0,1,0,2,0,0,0,0,0,0,1,0,1,2,1,0,1,1,0,2,0,0,1,0,2,0,1,0,0,0,2,1,0,0,1,0,1,2,1,1,1,2,0,0,1,0,1,0,1,0,1,0,0,1,0,1,1,2,1,1,1,1,2,0,0,0,0,0,2,0,2,2,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,1,0,2,0,0,1,1,0,0,2,0,2,0,0,0,2,2,0,2,0,2,2,1,0,0,1,0,0,2,0,1,0,0,2,0,1,0,1,1,0,1,2,0,0,1,1,2,1,0,0,0,1,1,0,1,0,2,2,2,1,0,2,1,2,0,1,0,2,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,2,1,0,0,0,0,1,0,0,0,0,1,2,0,1,0,0,0,2,2,0,1,2,1,0,2,0,2,1,0,0,0,2,0,0,0,1,0,0,0,2,0,0,1,1,0,0,1,0,1,0,0,0,2,0,0,0,0,0,2,2,0,1,1,1,0,1,1,1,0,1,0,0,1,0,2,1,2,0,0,1,2,2,1,1,1,0,0,2,1,2,0,0,2,1,2,1,2,1,2,0,2,0,0,1,0,0,0,0,0,2,0,0,0,0,1,1,0,0,2,1,1,0,2,1,0,0,0,0,0,0,0,1,0,0,1,1,1,1,1,1,1,1,0,1,0,1,0,0,1,1,0,1,0,1,0,2,0,1,1,1,0,2,2,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,1,1,2,1,1,0,1,1,1,0,0,0,1,2,0,0,2,0,0,0,0,1,2,0,0,0,1,0,1,0,0,0,1,1,0,2,0,0,1,0,0,1,1,0,1,0,0,0,0,2,1,0,0,0,1,0,0,0,0,0,0,0,1,2,1,0,2,0,0,0,1,0,0,1,1,0,0,0,1,0,0,2,1,0,1,1,0,2,0,0,2,0,0,2,0,0,0,0,0,2,1,0,0,1,1,0,0,2,1,1,2,2,0,2,2,0,0,0,0,2,2,0,0,2,0,0,1,0,1,0,0,1,1,0,0,2,2,1,1,0,1,1,0,1,0,1,0,1,2,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,1,1,0,0,0,1,0,1,1,1,2,0,2,1,1,1,2,0,2,1,0,0,0,0,0,0,0,2,0,1,1,2,0,0,2,2,2,2,0,1,0,0,1,1,0,0,0,0,1,0,2,1,0,0,2,0,0,1,1,0,0,0,0,0,0,0,1,0,1,0,0,0,1,2,1,0,0,1,0,1,1,0,0,1,2,1,0,0,1,1,1,0,1,1,1,1,0,0,1,2,0,0,1,2,1,0,0,2,0,0,0,1,0,0,2,2,0,0,2,1,0,0,0,2,0,0,0,1,2,1,0,2,0,1,1,0,2,1,0,0,0,1,0,0,1,1,0,0,0,1,1,2,1,0,0,0,1,0,2,1,2,1,0,2,2,0,0,1,0,0,1,0,1,1,1,0,0,0,0,0,2,2,0,0,0,2,0,0,2,0,0,0,0,0,1,0,1,0,1,1,0,2,1,0,1,2,0,2,0,2,1,1,2,0,0,0,0,0,1,0,1,0,0,0,2,2,1,0,1,2,0,2,0,0,0,1,2,1,0,0,0,2,0,0,0,1,0,1,0,2,0,0,0,0,0,0,1,1,0,2,0,1,0,1,0,0,0,1,2,2,0,1,0,0,1,1,1,2,0,1,1,2,0,0,2,0,0,1,1,1,1,1,0,0,0,0,0,0,2,0,1,1,1,2,2,0,0,2,0,1,0,2,0,0,0,2,2,0,1,0,0,2,0,0,1,0,0,0,1,1,0,0,0,2,2,1,0,0,0,0,0,0,2,1,0,1,1,0,1,1,0,0,1,1,2,1,1,0,0,1,0,1,0,1,1,0,1,0,2,0,2,0,1,0,1,0,1,0,0,0,1,0,0,0,2,0,0,2,2,1,0,0,0,0,1,1,2,0,1,0,1,1,0,0,0,0,2,1,1,1,0,0,0,1,0,1,1,1,0,0,1,0,1,0,0,0,0,1,0,0,1,1,2,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,2,0,0,0,2,0,0,0,0,1,2,0,0,1,0,0,1,1,1,1,1,0,2,0,1,1,1,2,0,0,0,1,0,0,0,0,2,0,1,0,1,0,0,1,0,1,0,1,0,0,0,2,0,0,0,2,0,0,0,0,0,2,0,0,0,2,1,1,0,1,0,0,2,0,0,2,0,0,1,0,0,0,0,1,0,1,0,0,1,0,1,0,0,0,0,1,2,0,0,0,1,2,0,2,0,0,0,0,0,1,2,0,0,0,0,2,0,0,1,0,1,1,0,0,1,1,0,2,2,0,2,0,0,0,1,1,0,0,0,0,2,1,2,0,2,0,1,0,1,0,0,0,0,0,2,0,0,1,0,0,2,0,0,0,0,1,1,1,0,0,0,2,0,1,0,1,1,0,2,1,2,2,0,0,1,0,0,1,2,1,1,0,1,0,0,0,0,0,0,0,2,1,0,0,0,1,2,0,1,0,1,0,0,1,0,1,1,2,1,0,1,2,0,0,1,0,1,1,0,2,0,0,0,0,1,1,2,1,0,1,1,1,0,2,2,2,0,0,1,1,2,2,0,1,1,2,1,2,0,0,1,0,0,2,2,0,1,0,2,1,0,0,0,0,1,0,1,0,2,0,1,0,1,1,2,1,0,0,1,2,1,0,2,0,2,0,0,0,2,0,0,1,0,0,0,0,2,1,1,0,1,1,1,0,2,0,2,0,0,0,1,0,2,2,1,1,0,1,0,0,2,1,1,0,0,0,0,2,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,2,2,0,1,0,0,0,1,0,2,0,0,0,0,2,1,0,0,0,0,1,0,2,2,0,2,1,0,0,0,1,1,0,1,2,1,0,0,1,1,1,0,0,1,0,1,1,1,2,0,0,0,0,0,0,2,0,2,0,1,0,2,0,0,0,0,1,0,2,1,0,0,1,1,1,0,0,1,2,2,0,2,1,0,0,0,1,2,2,0,1,0,1,0,0,0,0,1,1,0,1,1,0,2,0,2,0,0,0,1,2,2,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,1,0,1,1,0,0,0,1,0,0,2,0,1,0,1,0,2,0,0,0,1,0,2,0,1,2,1,0,0,0,1,0,1,1,1,1,0,0,0,1,0,2,0,0,2,1,2,0,0,1,0,2,0,1,0,2,0,0,0,2,0,2,0,0,0,2,0,1,0,1,0,0,1,1,1,2,1,1,1,1,1,0,0,1,1,0,1,1,0,1,0,0,2,2,0,2,1,2,1,1,0,1,0,0,0,1,0,0,2,0,1,1,0,1,1,1,0,1,0,0,0,0,0,0,1,0,0,0,2,0,0,0,1,2,1,1,0,2,1,0,0,2,1,0,0,0,1,1,2,0,1,2,1,0,0,0,2,0,0,1,0,2,0,1,0,0,1,1,2,2,1,0,1,0,2,0,2,0,0,0,0,1,0,1,0,1,2,0,1,1,0,0,1,1,1,0,0,0,0,2,0,0,0,0,0,1,2,1,0,1,0,0,0,0,0,0,1,2,2,0,0,0,1,2,0,0,1,0,2,2,0,2,0,0,0,2,2,2,0,2,0,0,1,1,0,1,0,0,0,0,0,0,1,1,2,0,2,0,1,0,0,2,0,1,1,0,0,1,1,1,1,1,0,2,1,0,0,0,0,0,1,1,0,1,0,0,0,0,2,0,0,0,2,2,1,2,1,2,0,2,1,0,1,0,0,0,0,2,0,0,0,0,0,2,0,0,1,0,0,2,1,1,1,1,0,0,0,2,0,1,1,2,1,2,2,1,0,0,2,2,0,1,1,0,1,1,1,0,0,0,0,0,1,0,0,2,0,1,0,0,0,2,0,0,0,0,2,1,1,0,1,0,0,0,0,2,0,2,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,0,1,0,0,1,1,1,0,1,1,0,1]};
+const N=RAW.age.length;
+const R=[...Array(N)].map((_,i)=>({age:RAW.age[i],fem:RAW.fem[i],rur:RAW.rur[i],com:RAW.com[i],scr:RAW.scr[i],st:RAW.st[i],sg:RAW.sg[i],dx:RAW.dx[i],xs:RAW.xs[i],yr:RAW.yr[i],t:RAW.t[i],c:RAW.c[i]}));
+const $=id=>document.getElementById(id);
+const L=T.lang;
+const num=(x,d=1)=>Number.isFinite(x)?x.toLocaleString(L==='az'?'en':'en',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const pct=(x,d=0)=>Number.isFinite(x)?num(100*x,d)+'%':'—';
+const f2=x=>num(x,2);
+
+/* ---------- stats ---------- */
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function km(set,ev){ // ev(r) -> 1 event / 0 censored
+  const a=set.map(r=>[r.t,ev(r)]).sort((x,y)=>x[0]-y[0]);let n=a.length,S=1,i=0;const pts=[{t:0,S:1}];
+  while(i<a.length){const tt=a[i][0];let d=0,c=0;while(i<a.length&&a[i][0]===tt){a[i][1]?d++:c++;i++;}if(d){S*=1-d/n;pts.push({t:tt,S});}n-=d+c;}
+  return{pts,tmax:a.length?a[a.length-1][0]:0};
+}
+function at(k,t){let v=k.pts[0].S;for(const p of k.pts){if(p.t<=t)v=p.S;else break;}return v;}
+function cif(set){ // Aalen–Johansen for causes 1 and 2
+  const a=set.map(r=>[r.t,r.c]).sort((x,y)=>x[0]-y[0]);let n=a.length,S=1,F1=0,F2=0,i=0;const p1=[{t:0,S:0}],p2=[{t:0,S:0}];
+  while(i<a.length){const tt=a[i][0];let d1=0,d2=0,m=0;while(i<a.length&&a[i][0]===tt){if(a[i][1]===1)d1++;else if(a[i][1]===2)d2++;m++;i++;}
+    if(d1||d2){F1+=S*d1/n;F2+=S*d2/n;S*=1-(d1+d2)/n;p1.push({t:tt,S:F1});p2.push({t:tt,S:F2});}n-=m;}
+  return{c1:{pts:p1,tmax:a.length?a[a.length-1][0]:0},c2:{pts:p2,tmax:a.length?a[a.length-1][0]:0}};
+}
+function solve(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];for(let r=0;r<n;r++){if(r===c)continue;const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k];}}return M.map((r,i)=>r[n]/r[i]);}
+function inv(A){const n=A.length;return A.map((_,j)=>solve(A,A.map((__,i)=>i===j?1:0))).map((col,j,cols)=>cols.map(c=>c[j]));}
+/* Cox PH (Breslow), counting-process (start, stop] data. recs: [{a,b,e,x:[...]}] */
+function cox(recs){
+  const n=recs.length,p=recs[0].x.length;
+  const byStop=[...recs.keys()].sort((i,j)=>recs[j].b-recs[i].b), byStart=[...recs.keys()].sort((i,j)=>recs[j].a-recs[i].a);
+  const evT=[...new Set(recs.filter(r=>r.e).map(r=>r.b))].sort((x,y)=>y-x);
+  const evAt=new Map();recs.forEach(r=>{if(r.e){const k=r.b;if(!evAt.has(k))evAt.set(k,{d:0,sx:new Array(p).fill(0)});const o=evAt.get(k);o.d++;r.x.forEach((v,j)=>o.sx[j]+=v);}});
+  let beta=new Array(p).fill(0),H=null;
+  for(let it=0;it<25;it++){
+    const eta=recs.map(r=>r.x.reduce((s,v,j)=>s+v*beta[j],0)),mx=Math.max(...eta),w=eta.map(e=>Math.exp(e-mx));
+    let s0=0;const s1=new Array(p).fill(0),s2=[...Array(p)].map(()=>new Array(p).fill(0));
+    const g=new Array(p).fill(0);H=[...Array(p)].map(()=>new Array(p).fill(0));
+    let ia=0,ib=0;
+    const add=(i,sg)=>{const x=recs[i].x,wi=w[i]*sg;s0+=wi;for(let j=0;j<p;j++){s1[j]+=wi*x[j];for(let k=0;k<=j;k++)s2[j][k]+=wi*x[j]*x[k];}};
+    for(const t of evT){
+      while(ia<n&&recs[byStop[ia]].b>=t){add(byStop[ia],1);ia++;}
+      while(ib<n&&recs[byStart[ib]].a>=t){if(recs[byStart[ib]].b>=t)add(byStart[ib],-1);ib++;}
+      const o=evAt.get(t);
+      for(let j=0;j<p;j++){g[j]+=o.sx[j]-o.d*s1[j]/s0;for(let k=0;k<=j;k++){const v=o.d*(s2[j][k]/s0-s1[j]*s1[k]/(s0*s0));H[j][k]-=v;if(k!==j)H[k][j]-=v;}}
+    }
+    const step=solve(H,g);beta=beta.map((b,j)=>b-step[j]);
+    if(Math.max(...step.map(Math.abs))<1e-8)break;
+  }
+  const V=inv(H.map(r=>r.map(v=>-v)));
+  return beta.map((b,j)=>({hr:Math.exp(b),lo:Math.exp(b-1.96*Math.sqrt(V[j][j])),hi:Math.exp(b+1.96*Math.sqrt(V[j][j]))}));
+}
+function logrankP(set,grp){ // two groups 0/1, all-cause death
+  const a=set.map(r=>[r.t,r.c>0?1:0,grp(r)]).sort((x,y)=>x[0]-y[0]);let n=[0,0];a.forEach(r=>n[r[2]]++);
+  let O1=0,E1=0,V=0,O0=0,E0=0,i=0;
+  while(i<a.length){const tt=a[i][0];let d=[0,0],m=[0,0];while(i<a.length&&a[i][0]===tt){d[a[i][2]]+=a[i][1];m[a[i][2]]++;i++;}
+    const D=d[0]+d[1],Nt=n[0]+n[1];if(D>0&&Nt>1){const e1=D*n[1]/Nt;O1+=d[1];E1+=e1;O0+=d[0];E0+=D-e1;V+=D*(n[1]/Nt)*(1-n[1]/Nt)*(Nt-D)/(Nt-1);}
+    n[0]-=m[0];n[1]-=m[1];}
+  const z=V>0?(O1-E1)/Math.sqrt(V):0;return{p:2*(1-pnorm(Math.abs(z))),hr:(O1/E1)/(O0/E0)};
+}
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));}
+const pnorm=z=>0.5*(1+erf(z/Math.SQRT2));
+
+/* ---------- drawing ---------- */
+function ticks(min,max,count=5){const span=max-min||1;const s0=span/count;const mag=Math.pow(10,Math.floor(Math.log10(s0)));const r=s0/mag;const step=(r<1.5?1:r<3?2:r<7?5:10)*mag;const out=[];for(let v=Math.ceil(min/step-1e-9)*step;v<=max+1e-9;v+=step)out.push(+v.toFixed(10));return out;}
+function frame(o){
+  const W=o.w,H=o.h,m=Object.assign({l:56,r:18,t:18,b:50},o.m||{});
+  const lx=o.logx;const tx=v=>lx?Math.log(v):v;
+  const sx=v=>m.l+(tx(v)-tx(o.x[0]))/(tx(o.x[1])-tx(o.x[0]))*(W-m.l-m.r);
+  const sy=v=>H-m.b-(v-o.y[0])/(o.y[1]-o.y[0])*(H-m.t-m.b);
+  let g='';const xf=o.xf||(v=>v),yf=o.yf||(v=>v);
+  (o.yt||[]).forEach(t=>{g+=`<line class="g-grid" x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}"/><text class="g-tick" x="${m.l-8}" y="${sy(t)}" text-anchor="end" dominant-baseline="middle">${yf(t)}</text>`;});
+  (o.xt||[]).forEach(t=>{g+=`<line class="g-axis" x1="${sx(t)}" x2="${sx(t)}" y1="${H-m.b}" y2="${H-m.b+5}"/><text class="g-tick" x="${sx(t)}" y="${H-m.b+20}" text-anchor="middle">${xf(t)}</text>`;});
+  g+=`<line class="g-axis" x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>`;
+  if(o.xl)g+=`<text class="g-lab" x="${(m.l+W-m.r)/2}" y="${H-8}" text-anchor="middle">${o.xl}</text>`;
+  if(o.yl)g+=`<text class="g-lab" transform="translate(15 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+  return{sx,sy,g,W,H,m};
+}
+const svg=(W,H,inner,label)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${inner}</svg>`;
+function stepPath(pts,tEnd,sx,sy){let d=`M${sx(0)},${sy(pts[0].S)}`;for(let i=1;i<pts.length;i++)d+=`H${sx(pts[i].t)}V${sy(pts[i].S)}`;return d+`H${sx(tEnd)}`;}
+const cw=id=>{const el=$(id);const w=el&&el.clientWidth?el.clientWidth-4:720;return Math.max(330,Math.min(720,w));};
+function curveChart(curves,o){
+  const W=o.w||720,H=o.h||(W<520?300:380),TM=o.tm||120;
+  const f=frame({w:W,h:H,x:[0,TM],y:[0,o.ymax||1],xt:ticks(0,TM/12,6).map(v=>v*12),yt:ticks(0,o.ymax||1,4),xf:v=>v/12,yf:v=>Math.round(v*100)+'%',xl:o.xl,yl:o.yl});
+  let g=f.g;
+  curves.forEach(c=>{const pts=c.k.pts.filter(p=>p.t<=TM);g+=`<path d="${stepPath(pts,Math.min(TM,c.k.tmax),f.sx,f.sy)}" style="fill:none;stroke:${c.color};stroke-width:2.5;${c.dash?'stroke-dasharray:7 5':''}"/>`;});
+  if(o.year){const x=f.sx(o.year*12);g+=`<line x1="${x}" x2="${x}" y1="${f.m.t}" y2="${H-f.m.b}" style="stroke:var(--ink);stroke-dasharray:3 4;stroke-width:1.2"/>`;}
+  return svg(W,H,g,o.label||'');
+}
+function seg(el,opts,cur,pick){el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.v);};}
+const legend=items=>items.map(([c,l,d])=>`<span><span class="sw${d?' dash':''}" style="background:${c};color:${c}"></span>${l}</span>`).join('');
+function forest(rows,o){ // rows: {label,hr,lo,hi,color}
+  const W=o.w||720,narrow=W<520,rh=o.rh||34,top=o.top||24,H=top+rows.length*rh+52,lw=narrow?Math.round(W*0.62):(o.lw||230);
+  const xmin=o.xmin||0.1,xmax=o.xmax||3;
+  const f=frame({w:W,h:H,x:[xmin,xmax],y:[0,1],logx:true,xt:o.xt||[0.1,0.2,0.5,1,2],xf:v=>v,xl:narrow?'':o.xl,m:{l:lw,r:20,t:top,b:52}});
+  let g=f.g;if(narrow&&o.xl)g+=`<text class="g-lab" x="${W-4}" y="${H-8}" text-anchor="end" style="font-size:11px">${o.xl}</text>`;g+=`<line x1="${f.sx(1)}" x2="${f.sx(1)}" y1="${top-10}" y2="${H-52}" style="stroke:var(--muted);stroke-width:1.2"/>`;
+  if(o.truth){const x=f.sx(o.truth);g+=`<line x1="${x}" x2="${x}" y1="${top-10}" y2="${H-52}" style="stroke:var(--amber);stroke-width:2;stroke-dasharray:6 4"/><text class="g-ink" x="${x>W-170?W-4:x}" y="${top-14}" text-anchor="${x>W-170?'end':'middle'}" style="fill:var(--amber);font-size:${narrow?11:13}px">${o.truthLab}</text>`;}
+  rows.forEach((r,i)=>{const y=top+i*rh+rh/2,c=r.color||'var(--teal)';const cl=v=>Math.min(xmax,Math.max(xmin,v));
+    if(r.bg)g+=`<rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" style="fill:var(--hi)"/>`;
+    g+=`<text class="g-tick" x="${lw-12}" y="${y}" text-anchor="end" dominant-baseline="middle" style="font-size:${narrow?10.5:13}px;fill:var(--ink)">${r.label}</text>`;
+    if(Number.isFinite(r.lo))g+=`<line x1="${f.sx(cl(r.lo))}" x2="${f.sx(cl(r.hi))}" y1="${y}" y2="${y}" style="stroke:${c};stroke-width:3;stroke-linecap:round"/>`;
+    g+=`<rect x="${f.sx(cl(r.hr))-6}" y="${y-6}" width="12" height="12" style="fill:${c}"/>`;});
+  return svg(W,H,g,o.label||'');
+}
+
+/* ---------- static text ---------- */
+document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=T[el.dataset.t];});
+$('lk-other').textContent=T.other;$('lk-other').href=T.otherHref;$('lk-other').lang=L==='en'?'az':'en';
+$('lk-basic').textContent=T.basic;$('lk-basic').href=T.basicHref;
+const IDS=['question','missing','confounding','immortal','competing','leadtime','multiple'];
+$('nav').innerHTML=IDS.map((id,i)=>`<li><a href="#${id}"><span class="n">${i+1}</span>${T.nav[i]}</a></li>`).join('');
+
+/* ---------- 1. question → method ---------- */
+const QS={q:'cause',o:'tte'};
+function rQuestion(){
+  seg($('q1'),T.qs,QS.q,v=>{QS.q=v;rQuestion();});seg($('o1'),T.os,QS.o,v=>{QS.o=v;rQuestion();});
+  const O=T.OUT[QS.o];
+  $('m-cards').innerHTML=`<div class="card wide q"><h3>${T.exLab}</h3><p>${T.EX[QS.q][QS.o]}</p></div><div class="card"><h3>${T.mLab}</h3><p>${O.m}</p></div><div class="card"><h3>${T.eLab}</h3><p>${O.e}</p></div><div class="card wide"><h3>${T.wLab}</h3><p>${T.QN[QS.q]}</p></div>`;
+}
+
+/* ---------- 2. missing data ---------- */
+const MS={f:30,mech:'mnar',seed:7};
+const ageBand=a=>a<65?0:a<80?1:2;
+const TRUE4=R.filter(r=>r.st===4).length/N;
+function missingFlags(){
+  const rnd=mulberry(MS.seed*1000+MS.f),u=R.map(()=>rnd());
+  const score=r=>MS.mech==='mcar'?0:MS.mech==='mar'?(0.05*(r.age-68)+1.0*r.rur):(r.st===4?2.2:r.st===3?0.4:0);
+  const target=MS.f/100;let lo=-10,hi=10;
+  for(let k=0;k<50;k++){const mid=(lo+hi)/2;const m=R.reduce((s,r)=>s+1/(1+Math.exp(-(mid+score(r)))),0)/N;if(m<target)lo=mid;else hi=mid;}
+  return R.map((r,i)=>u[i]<1/(1+Math.exp(-(lo+score(r)))));
+}
+function rMissing(){
+  $('mi').value=MS.f;$('mi-v').textContent=MS.f+'%';
+  seg($('mech'),T.mechs,MS.mech,v=>{MS.mech=v;rMissing();});$('mech-d').textContent=T.mechD[MS.mech];
+  const miss=missingFlags(),obs=R.filter((r,i)=>!miss[i]),mis=R.filter((r,i)=>miss[i]);
+  const cc=obs.filter(r=>r.st===4).length/obs.length;
+  // inverse-probability weights by age band x region
+  const key=r=>ageBand(r.age)*2+r.rur,nAll=new Array(6).fill(0),nObs=new Array(6).fill(0);
+  R.forEach((r,i)=>{nAll[key(r)]++;if(!miss[i])nObs[key(r)]++;});
+  let sw=0,s4=0;obs.forEach(r=>{const w=nAll[key(r)]/nObs[key(r)];sw+=w;if(r.st===4)s4+=w;});const wv=s4/sw;
+  const dead=r=>r.c>0?1:0,sObs=at(km(obs,dead),60),sMis=mis.length?at(km(mis,dead),60):NaN;
+  const bars=[[T.barTrue,TRUE4,'var(--ink)'],[T.barCC,cc,'var(--amber)'],[T.barW,wv,'var(--teal)']];
+  const W=cw('mi-chart'),H=300,f=frame({w:W,h:H,x:[0,3],y:[0,0.4],yt:[0,0.1,0.2,0.3,0.4],yf:v=>Math.round(v*100)+'%',yl:T.axisIV});
+  let g=f.g;const bw=(f.sx(1)-f.sx(0))*0.5;
+  g+=`<line x1="${f.m.l}" x2="${W-f.m.r}" y1="${f.sy(TRUE4)}" y2="${f.sy(TRUE4)}" style="stroke:var(--ink);stroke-dasharray:5 5"/>`;
+  bars.forEach(([lab,v,c],i)=>{const cx=f.sx(i+.5);g+=`<rect x="${cx-bw/2}" y="${f.sy(v)}" width="${bw}" height="${f.sy(0)-f.sy(v)}" rx="3" style="fill:${c};fill-opacity:${i?0.85:0.25};stroke:${c}"/><text class="g-ink" x="${cx}" y="${f.sy(v)-10}" text-anchor="middle">${pct(v,1)}</text><text class="g-tick" x="${cx}" y="${H-28}" text-anchor="middle" style="font-size:${W<520?11:13}px;fill:var(--ink)">${lab}</text>`;});
+  $('mi-chart').innerHTML=svg(W,H,g,T.axisIV);
+  const rr={obs:obs.length.toLocaleString('en'),sObs:pct(sObs),sMis:pct(sMis),cc:pct(cc,1),tr:pct(TRUE4,1),w:pct(wv,1)};
+  $('mi-stats').innerHTML=T.s2stats(rr);$('mi-n').innerHTML=T.s2n[MS.mech](rr);
+}
+$('mi').oninput=e=>{MS.f=+e.target.value;rMissing();};$('mi-re').onclick=()=>{MS.seed++;rMissing();};
+
+/* ---------- 3. confounding ---------- */
+const CS={q:'surg',adj:{surg:{st:false,age:false,com:false,rur:false},rur:{st:false,age:false,com:false}}};
+const coxCache=new Map();
+function fitCF(q,adj){
+  const key=q+JSON.stringify(adj);if(coxCache.has(key))return coxCache.get(key);
+  const recs=R.map(r=>{const x=[q==='surg'?r.sg:r.rur];
+    if(adj.st)x.push(r.st===2?1:0,r.st===3?1:0,r.st===4?1:0);if(adj.age)x.push((r.age-68)/10);if(adj.com)x.push(r.com===1?1:0,r.com===2?1:0);if(adj.rur)x.push(r.rur);
+    return{a:0,b:r.t,e:r.c===1?1:0,x};});
+  const res=cox(recs)[0];coxCache.set(key,res);return res;
+}
+function dag(q){
+  const W=310,H=210,b=(x,y,w,t,hl)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="7" style="fill:${hl?'var(--hi)':'var(--surface)'};stroke:var(--muted)"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:600">${t}</text>`;
+  const ar=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)" style="stroke:${c||'var(--muted)'};stroke-width:1.5"/>`;
+  let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker></defs>`;
+  g+=b(4,150,120,T.dagL.exp[q],1)+b(186,150,120,T.dagL.out,1)+ar(124,167,184,167,'var(--ink)');
+  if(q==='surg'){g+=b(4,10,90,T.dagL.st)+b(110,10,90,T.dagL.age)+b(216,10,90,T.dagL.com);
+    [[49,44],[155,44],[261,44]].forEach(([x,y])=>{g+=ar(x,y,64,148)+ar(x,y,246,148);});
+}
+  else{g+=b(95,80,120,T.dagL.st)+ar(64,148,130,116)+ar(180,116,246,148)+`<text x="155" y="140" text-anchor="middle" class="g-tick">${T.roleM}</text>`;
+    g+=b(4,10,140,T.dagL.age)+b(166,10,140,T.dagL.com)+ar(74,44,64,148)+ar(74,44,236,148)+ar(236,44,246,148);}
+  return svg(W,H,g,'DAG');
+}
+function rConf(){
+  seg($('cq'),T.s3q,CS.q,v=>{CS.q=v;rConf();});
+  const A=CS.adj[CS.q],vars=CS.q==='surg'?['st','age','com','rur']:['st','age','com'];
+  $('adj').innerHTML=vars.map(v=>`<label class="check"><input type="checkbox" data-v="${v}" ${A[v]?'checked':''}><span>${T.vars[v]}${CS.q==='rur'&&v==='st'?' ('+T.roleM+')':''}</span></label>`).join('');
+  $('adj').onchange=e=>{const v=e.target.dataset.v;A[v]=e.target.checked;rConf();};
+  $('dag').innerHTML=dag(CS.q);$('dag-h').textContent=CS.q==='surg'?T.dagHs:T.dagHr;
+  const none={st:false,age:false,com:false,rur:false};
+  const crude=fitCF(CS.q,none),st=fitCF(CS.q,{...none,st:true}),full=fitCF(CS.q,CS.q==='surg'?{st:true,age:true,com:true,rur:false}:{st:true,age:true,com:true}),cur=fitCF(CS.q,A);
+  const names=vars.filter(v=>A[v]).map(v=>T.vars[v]);
+  const rows=[{label:T.crude,...crude},{label:'+ '+T.vars.st,...st},{label:'+ '+[T.vars.st,T.vars.age,T.vars.com].join(', '),...full},{label:names.length?names.join(', '):T.crude,...cur,color:'var(--amber)',bg:1}];
+  rows[3].label='▸ '+rows[3].label;
+  $('cf-chart').innerHTML=forest(rows,{w:cw('cf-chart'),xmin:0.1,xmax:3,xt:[0.1,0.2,0.5,1,2],xl:T.hrAxis,truth:CS.q==='surg'?0.70:1.15,truthLab:T.truthLab+': '+(CS.q==='surg'?'0.70':'1.15'),lw:300,top:44,rh:44,label:T.hrAxis});
+  const fx=v=>`${f2(v.hr)} (${f2(v.lo)}–${f2(v.hi)})`;
+  $('cf-n').innerHTML=T.s3n[CS.q]({crude:fx(crude),st:fx(st),full:fx(full),cur:fx(cur),cut:pct(1-crude.hr)});
+}
+
+/* ---------- 4. immortal time ---------- */
+const IS={m:'naive',l:9};
+const ELIG=R.filter(r=>r.sg&&r.st>=2);
+const imCache={};
+function imFits(){
+  if(!imCache.naive){imCache.naive=cox(ELIG.map(r=>({a:0,b:r.t,e:r.c>0?1:0,x:[r.dx]})))[0];
+    const tv=[];ELIG.forEach(r=>{if(r.dx){tv.push({a:0,b:r.xs,e:0,x:[0]});tv.push({a:r.xs,b:r.t,e:r.c>0?1:0,x:[1]});}else tv.push({a:0,b:r.t,e:r.c>0?1:0,x:[0]});});
+    imCache.tv=cox(tv)[0];}
+  const k='l'+IS.l;if(!imCache[k]){const s=ELIG.filter(r=>r.t>IS.l);imCache[k]=cox(s.map(r=>({a:0,b:r.t-IS.l,e:r.c>0?1:0,x:[r.dx&&r.xs<=IS.l?1:0]})))[0];}
+  return{naive:imCache.naive,land:imCache[k],tv:imCache.tv};
+}
+function imTimeline(){
+  const W=310,H=150;let g='';const x0=20,sc=270/36;
+  g+=`<line x1="${x0}" x2="${x0+270}" y1="128" y2="128" class="g-axis"/>`;
+  [0,12,24,36].forEach(m=>{g+=`<text class="g-tick" x="${x0+m*sc}" y="144" text-anchor="middle">${m}</text>`;});
+  // patient A: starts drug at 10 months, alive
+  g+=`<rect x="${x0}" y="22" width="${10*sc}" height="14" rx="3" style="fill:var(--amber);fill-opacity:.35"/><rect x="${x0+10*sc}" y="22" width="${26*sc}" height="14" rx="3" style="fill:var(--teal)"/>`;
+  // patient B: dies at 6 months before planned start
+  g+=`<rect x="${x0}" y="62" width="${6*sc}" height="14" rx="3" style="fill:var(--muted);fill-opacity:.5"/><circle cx="${x0+6*sc}" cy="69" r="6" style="fill:var(--amber)"/>`;
+  g+=`<text class="g-tick" x="${x0}" y="15">${L==='az'?'Dərmanı 10-cu ayda başlayır':'Starts drug at month 10'}</text><text class="g-tick" x="${x0}" y="56">${L==='az'?'Başlamadan əvvəl, 6-cı ayda vəfat edir':'Dies at month 6, before starting'}</text>`;
+  g+=`<text class="g-tick" x="${x0+5*sc}" y="100" text-anchor="middle" style="fill:var(--amber);font-weight:600">${L==='az'?'“ölümsüz” dövr':'“immortal” time'}</text>`;
+  return svg(W,H,g,'timeline');
+}
+function rImmortal(){
+  seg($('im-m'),T.meths,IS.m,v=>{IS.m=v;rImmortal();});
+  $('im-lf').hidden=IS.m!=='land';$('im-l').value=IS.l;$('im-lv').textContent=IS.l+' '+T.months;
+  $('im-time').innerHTML=imTimeline();
+  const F=imFits(),dead=r=>r.c>0?1:0;let curves;
+  if(IS.m==='land'){const s=ELIG.filter(r=>r.t>IS.l).map(r=>({...r,t:r.t-IS.l}));const x=r=>r.dx&&r.xs<=IS.l+0;
+    const s1=ELIG.filter(r=>r.t>IS.l&&r.dx&&r.xs<=IS.l).map(r=>({...r,t:r.t-IS.l})),s0=ELIG.filter(r=>r.t>IS.l&&!(r.dx&&r.xs<=IS.l)).map(r=>({...r,t:r.t-IS.l}));
+    curves=[{k:km(s1,dead),color:'var(--teal)'},{k:km(s0,dead),color:'var(--amber)'}];}
+  else if(IS.m==='naive'){curves=[{k:km(ELIG.filter(r=>r.dx),dead),color:'var(--teal)'},{k:km(ELIG.filter(r=>!r.dx),dead),color:'var(--amber)'}];}
+  else{ // time-varying: show naive curves faded, note
+    curves=[{k:km(ELIG.filter(r=>r.dx),dead),color:'var(--teal)',dash:1},{k:km(ELIG.filter(r=>!r.dx),dead),color:'var(--amber)',dash:1}];}
+  $('im-h').textContent=IS.m==='tv'?T.tvHint:'';
+  $('im-leg').innerHTML=legend([['var(--teal)',T.legX,IS.m==='tv'],['var(--amber)',T.legNo,IS.m==='tv']]);
+  $('im-chart').innerHTML=curveChart(curves,{w:cw('im-chart'),xl:T.xAxis+(IS.m==='land'?' ('+T.landLab.toLowerCase()+' '+IS.l+' '+T.months+')':''),yl:T.yAxisS,label:T.s4h});
+  const fx=v=>`${f2(v.hr)} (${f2(v.lo)}–${f2(v.hi)})`;
+  $('im-tbl').innerHTML=T.s4tbl+'<tbody>'+[['naive',T.s4rows.naive,F.naive],['land',T.s4rows.land(IS.l),F.land],['tv',T.s4rows.tv,F.tv]].map(([k,l,v])=>`<tr class="${k===IS.m?'on':''}"><td>${l}</td><td>${fx(v)}</td></tr>`).join('')+`<tr><td><b>${T.s4rows.truth}</b></td><td><b>1.00</b></td></tr></tbody>`;
+  const v=F[IS.m];$('im-n').innerHTML=T.s4n[IS.m]({hr:fx(v),cut:pct(1-v.hr),m:IS.l});
+}
+$('im-l').oninput=e=>{IS.l=+e.target.value;rImmortal();};
+
+/* ---------- 5. competing risks ---------- */
+const CR={a:'o',y:5};
+function rCompeting(){
+  seg($('cr-a'),T.ages,CR.a,v=>{CR.a=v;rCompeting();});$('cr-y').value=CR.y;$('cr-yv').textContent=CR.y+' '+T.years;
+  const sel={all:()=>true,y:r=>r.age<65,m:r=>r.age>=65&&r.age<80,o:r=>r.age>=80}[CR.a],s=R.filter(sel);
+  const k=km(s,r=>r.c===1?1:0),one={pts:k.pts.map(p=>({t:p.t,S:1-p.S})),tmax:k.tmax},C=cif(s);
+  const ymax=CR.a==='o'?0.8:0.6;
+  $('cr-leg').innerHTML=legend([['var(--amber)',T.lKM,1],['var(--ink)',T.lCIF],['var(--teal)',T.lOther]]);
+  $('cr-chart').innerHTML=curveChart([{k:one,color:'var(--amber)',dash:1},{k:C.c1,color:'var(--ink)'},{k:C.c2,color:'var(--teal)'}],{w:cw('cr-chart'),ymax,xl:T.xAxis,yl:T.yAxisR,year:CR.y,label:T.s5h});
+  const a=at(one,CR.y*12),b=at(C.c1,CR.y*12),o=at(C.c2,CR.y*12);
+  $('cr-stats').innerHTML=`<dt>${T.lKM}</dt><dd>${pct(a,1)}</dd><dt>${T.lCIF}</dt><dd>${pct(b,1)}</dd><dt>${T.lOther}</dt><dd>${pct(o,1)}</dd>`;
+  $('cr-n').innerHTML=T.s5n({y:CR.y,km:pct(a,1),cif:pct(b,1),gap:num(100*(a-b),1)});
+}
+$('cr-y').oninput=e=>{CR.y=+e.target.value;rCompeting();};
+
+/* ---------- 6. lead time ---------- */
+const LS={l:2};const SYM=R.filter(r=>!r.scr);
+function rLead(){
+  $('lt').value=LS.l;$('lt-v').textContent=num(LS.l,1)+' '+T.years;
+  const dead=r=>r.c>0?1:0,k0=km(SYM,dead),k1=km(SYM.map(r=>({...r,t:r.t+LS.l*12})),dead);
+  $('lt-leg').innerHTML=legend([['var(--amber)',T.lSym],['var(--teal)',T.lScr]]);
+  $('lt-chart').innerHTML=curveChart([{k:k0,color:'var(--amber)'},{k:k1,color:'var(--teal)'}],{w:cw('lt-chart'),xl:T.xAxis,yl:T.yAxisS,year:5,label:T.s6h});
+  const W=310,H=120,x0=14,sc=280/10;let g=`<line x1="${x0}" x2="${x0+280}" y1="98" y2="98" class="g-axis"/>`;
+  const L0=LS.l;g+=`<rect x="${x0+(3-L0)*sc}" y="20" width="${(7+L0)*sc}" height="14" rx="3" style="fill:var(--teal)"/><rect x="${x0+3*sc}" y="56" width="${7*sc}" height="14" rx="3" style="fill:var(--amber)"/>`;
+  g+=`<circle cx="${x0+10*sc}" cy="27" r="6" style="fill:var(--ink)"/><circle cx="${x0+10*sc}" cy="63" r="6" style="fill:var(--ink)"/>`;
+  g+=`<text class="g-tick" x="${x0+(3-L0)*sc}" y="14">${T.lScr}</text><text class="g-tick" x="${x0+3*sc}" y="50">${T.lSym}</text><text class="g-tick" x="${x0+10*sc}" y="114" text-anchor="end">${L==='az'?'eyni ölüm tarixi':'same date of death'}</text>`;
+  $('lt-time').innerHTML=svg(W,H,g,'timeline');
+  const a=at(k0,60),b=at(k1,60),d=SYM.filter(r=>r.c>0).length;
+  const rr={a:pct(a),b:pct(b),d:d.toLocaleString('en'),l:num(LS.l,1)+' '+T.years};
+  $('lt-stats').innerHTML=T.s6stats(rr);$('lt-n').innerHTML=T.s6n(rr);
+}
+$('lt').oninput=e=>{LS.l=+e.target.value;rLead();};
+
+/* ---------- 7. multiple testing ---------- */
+const SGF=[r=>true,r=>!r.fem,r=>r.fem,r=>!r.rur,r=>r.rur,r=>r.age<65,r=>r.age>=65&&r.age<80,r=>r.age>=80,r=>r.st===1,r=>r.st===2,r=>r.st===3,r=>r.st===4,r=>r.com===0,r=>r.com===1,r=>r.com===2,r=>r.scr,r=>!r.scr,r=>r.sg,r=>!r.sg,r=>r.yr>=2018];
+const MT={runs:0,any:0,res:null,bonf:false,seed:11};
+function runMT(){const rnd=mulberry(MT.seed++);const y=R.map(()=>rnd()<0.5?1:0);R.forEach((r,i)=>r.y=y[i]);
+  MT.res=SGF.map(fn=>{const s=R.filter(fn);return logrankP(s,r=>r.y);});
+  MT.runs++;const thr=MT.bonf?0.05/20:0.05;if(MT.res.some(x=>x.p<thr))MT.any++;}
+function rMultiple(){
+  $('mt-b').checked=MT.bonf;const thr=MT.bonf?0.05/20:0.05;
+  if(!MT.res)runMT();
+  const rows=MT.res.map((x,i)=>({label:T.SG[i]+'  ·  p = '+(x.p<0.001?'<0.001':x.p.toFixed(3)),hr:x.hr,lo:NaN,hi:NaN,color:x.p<thr?'var(--amber)':'var(--teal)',bg:x.p<thr}));
+  $('mt-leg').innerHTML=legend([['var(--amber)',T.sigLab],['var(--teal)',T.nsLab]].map(a=>[...a,0]));
+  $('mt-chart').innerHTML=forest(rows,{w:cw('mt-chart'),xmin:0.5,xmax:2,xt:[0.5,0.75,1,1.5,2],xl:T.hrAxis7,lw:330,rh:26,top:12,label:T.hrAxis7});
+  const k=MT.res.filter(x=>x.p<thr).length;
+  $('mt-stats').innerHTML=T.s7stats({k,n:MT.runs,any:MT.any,pc:MT.runs?pct(MT.any/MT.runs):''});
+  $('mt-n').innerHTML=T.s7n({bonf:MT.bonf});
+}
+$('mt-run').onclick=()=>{runMT();rMultiple();};
+$('mt-run10').onclick=()=>{for(let i=0;i<10;i++)runMT();rMultiple();};
+$('mt-b').onchange=e=>{MT.bonf=e.target.checked;MT.runs=0;MT.any=0;runMT();rMultiple();};
+
+/* ---------- router ---------- */
+const VIEWS={question:rQuestion,missing:rMissing,confounding:rConf,immortal:rImmortal,competing:rCompeting,leadtime:rLead,multiple:rMultiple};
+function show(scroll){const h=location.hash.slice(1),v=VIEWS[h]?h:'question';
+  document.querySelectorAll('.station').forEach(s=>{s.hidden=s.id!==v;});
+  document.querySelectorAll('nav.stations a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const i=IDS.indexOf(v),nx=$('nextlink');if(i<IDS.length-1){nx.href='#'+IDS[i+1];nx.textContent=T.next+': '+T.nav[i+1];}else{nx.href='#'+IDS[0];nx.textContent=T.restart;}
+  VIEWS[v]();if(scroll)window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>show(true));
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>show(false),200);});
+show(false);
+</script>
+</body>
+</html>
